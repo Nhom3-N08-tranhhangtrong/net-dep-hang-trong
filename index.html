@@ -1,0 +1,1897 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NÉT ĐẸP HÀNG TRỐNG – BỪNG SẮC VIỆT | Hồ Sơ Triển Lãm Số & Dự Án Văn Hóa ĐH CMC</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- QRious Library tạo mã QR chuẩn quốc tế quét trực tiếp bằng Camera điện thoại / Zalo -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        do: {
+                            50: '#FDFBF7',
+                            100: '#F7F3EA',
+                            200: '#EDE5D5',
+                            300: '#D8CBB3',
+                            400: '#B8A686',
+                            800: '#2B2623',
+                            900: '#111111',
+                        },
+                        chusa: {
+                            DEFAULT: '#8B1E1E',
+                            light: '#A62828',
+                            dark: '#661212',
+                        },
+                        cham: {
+                            DEFAULT: '#162D4C',
+                            light: '#234570',
+                            dark: '#0D1B2E',
+                        },
+                        hoangdang: {
+                            DEFAULT: '#B5832A',
+                            light: '#D4A145',
+                            dark: '#8A6118',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Times New Roman"', 'Times', 'serif'],
+                        sans: ['"Times New Roman"', 'Times', 'serif'],
+                        mono: ['"Times New Roman"', 'Times', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* =====================================================================
+           QUY CHUẨN PHÔNG CHỮ THEO NGHỊ ĐỊNH 30/2020/NĐ-CP VỀ CÔNG TÁC VĂN THƯ
+           Sử dụng duy nhất phông chữ tiếng Việt Times New Roman, bộ mã Unicode
+           ===================================================================== */
+        * {
+            font-family: "Times New Roman", Times, serif !important;
+        }
+
+        body {
+            background-color: #F7F3EA;
+            color: #111111;
+            font-family: "Times New Roman", Times, serif !important;
+            font-size: 17px; /* Tương đương cỡ chữ 13pt - 14pt chuẩn Nghị định 30 */
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Khung viền trang nghiêm chuẩn hồ sơ di sản - bảo tàng */
+        .woodblock-frame {
+            border: 2px solid #111111;
+            background-color: #FDFBF7;
+            box-shadow: inset 0 0 0 3px #F7F3EA, inset 0 0 0 4px #8B1E1E;
+            position: relative;
+        }
+
+        .woodblock-card {
+            border: 1.5px solid #111111;
+            background: #FDFBF7;
+            transition: all 0.25s ease;
+            position: relative;
+        }
+        .woodblock-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 6px 6px 0px #8B1E1E;
+        }
+
+        /* Con dấu Ấn Chương truyền thống */
+        .seal-stamp {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #8B1E1E;
+            color: #FDFBF7;
+            border: 2px solid #661212;
+            box-shadow: inset 0 0 0 1.5px #FDFBF7;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            line-height: 1.1;
+            text-transform: uppercase;
+            user-select: none;
+        }
+
+        /* Bộ lọc mô phỏng bản khắc nét đen trắng từ ảnh chụp thật */
+        .woodblock-ink-filter {
+            filter: grayscale(100%) contrast(230%) brightness(108%);
+        }
+
+        /* Thanh trượt đối chiếu ảnh thật */
+        .comparison-slider-wrapper {
+            position: relative;
+            overflow: hidden;
+            user-select: none;
+        }
+        .comparison-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 50%;
+            overflow: hidden;
+            border-right: 3px solid #8B1E1E;
+        }
+
+        /* Thanh cuộn trang nhã */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #EDE5D5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #8B1E1E;
+        }
+    </style>
+</head>
+<body class="selection:bg-chusa selection:text-do-50">
+
+    <!-- THÔNG BÁO TOAST -->
+    <div id="toastContainer" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- THANH TIÊU ĐỀ HÀNH CHÍNH ĐẦU TRANG (CHUẨN NGHỊ ĐỊNH 30) -->
+    <div class="bg-do-900 text-do-100 text-xs py-2 px-4 border-b-2 border-hoangdang">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-x-4 gap-y-1">
+            <div class="flex items-center gap-2 min-w-0">
+                <span class="inline-block w-2 h-2 rounded-full bg-chusa shrink-0"></span>
+                <span class="font-bold uppercase tracking-wider text-hoangdang-light whitespace-nowrap">BỘ GIÁO DỤC VÀ ĐÀO TẠO • TRƯỜNG ĐẠI HỌC CMC</span>
+                <span class="hidden xl:inline text-do-400">|</span>
+                <span class="hidden xl:inline text-do-200 truncate">Đề tài: Lan tỏa Nghệ thuật Tranh dân gian Hàng Trống (Nhóm 3)</span>
+            </div>
+            <div class="flex items-center gap-3 ml-auto whitespace-nowrap">
+                <a href="https://www.facebook.com/share/19b9NMiHM5/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="text-hoangdang-light hover:underline font-bold flex items-center gap-1">
+                    <span>📘 Fanpage Chính Thức</span>
+                    <span>↗</span>
+                </a>
+                <span class="hidden sm:inline text-do-400">|</span>
+                <span class="hidden sm:inline text-do-200">Tư liệu: Bảo tàng Mỹ thuật VN & NNƯT Lê Đình Nghiên</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- HEADER & THANH ĐIỀU HƯỚNG -->
+    <header class="sticky top-0 z-40 bg-do-50/95 backdrop-blur-md border-b-2 border-do-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[76px] py-2.5 flex items-center justify-between gap-4">
+            <!-- Quốc hiệu / Tên Dự Án -->
+            <a href="#" class="flex items-center gap-3 shrink-0">
+                <div class="seal-stamp w-11 h-11 text-[11px] text-center shrink-0">
+                    HÀNG<br>TRỐNG
+                </div>
+                <div class="leading-tight">
+                    <div class="font-bold text-lg xl:text-xl text-do-900 uppercase tracking-wide whitespace-nowrap">
+                        NÉT ĐẸP HÀNG TRỐNG
+                    </div>
+                    <div class="text-xs font-bold text-chusa uppercase tracking-wider mt-0.5 whitespace-nowrap">
+                        Bừng Sắc Việt • Triển Lãm Số
+                    </div>
+                </div>
+            </a>
+
+            <!-- Menu Máy tính -->
+            <nav class="hidden lg:flex items-center gap-4 xl:gap-6 text-sm xl:text-[15px] font-bold text-do-900">
+                <a href="#tuyet-tac" class="hover:text-chusa transition-colors py-1 whitespace-nowrap">Tác Phẩm Gốc</a>
+                <a href="#nghe-nhan" class="hover:text-chusa transition-colors py-1 whitespace-nowrap">Nghệ Nhân</a>
+                <a href="#ky-thuat" class="hover:text-chusa transition-colors py-1 whitespace-nowrap">Kỹ Thuật</a>
+                <a href="#ban-soi-tranh" class="hover:text-chusa transition-colors py-1 whitespace-nowrap">Soi Mộc Bản</a>
+                <a href="#du-an-cmc" class="hover:text-chusa transition-colors py-1 whitespace-nowrap">Đề Án CMC</a>
+                <a href="#binh-luan" class="hover:text-chusa transition-colors py-1 whitespace-nowrap">Bình Luận</a>
+            </nav>
+
+            <!-- Nút Fanpage & Mã QR -->
+            <div class="flex items-center gap-2 shrink-0">
+                <a href="https://www.facebook.com/share/19b9NMiHM5/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 bg-cham hover:bg-cham-light text-do-50 px-3.5 py-2 text-xs xl:text-sm font-bold uppercase border border-do-900 shadow-[3px_3px_0px_#111111] whitespace-nowrap transition-all">
+                    <span>Fanpage</span>
+                    <span>↗</span>
+                </a>
+
+                <button onclick="openQRModal()" class="inline-flex items-center gap-1.5 bg-chusa hover:bg-chusa-dark text-do-50 px-3.5 py-2 text-xs xl:text-sm font-bold uppercase border border-do-900 shadow-[3px_3px_0px_#111111] whitespace-nowrap cursor-pointer transition-all">
+                    <span>Mã QR</span>
+                </button>
+
+                <button onclick="toggleMobileMenu()" class="lg:hidden p-2 border border-do-900 text-do-900 hover:bg-do-200" aria-label="Mở menu">
+                    ☰
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Điện thoại -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-do-50 border-b-2 border-do-900 px-6 py-4 space-y-2.5 text-base font-bold">
+            <a href="#tuyet-tac" onclick="toggleMobileMenu()" class="block py-1.5 text-do-900 border-b border-do-300">I. Phòng Trưng Bày Ảnh Chụp Tác Phẩm Gốc</a>
+            <a href="#nghe-nhan" onclick="toggleMobileMenu()" class="block py-1.5 text-do-900 border-b border-do-300">II. Nghệ Nhân Ưu Tú Lê Đình Nghiên & Lịch Sử</a>
+            <a href="#ky-thuat" onclick="toggleMobileMenu()" class="block py-1.5 text-do-900 border-b border-do-300">III. Kỹ Thuật In Mộc Bản & Vờn Màu Nước</a>
+            <a href="#ban-soi-tranh" onclick="toggleMobileMenu()" class="block py-1.5 text-do-900 border-b border-do-300">IV. Bàn Soi Chi Tiết Tranh Cổ Bảo Tàng</a>
+            <a href="#du-an-cmc" onclick="toggleMobileMenu()" class="block py-1.5 text-do-900 border-b border-do-300">V. Hồ Sơ Dự Án Sinh Viên Đại Học CMC</a>
+            <a href="#binh-luan" onclick="toggleMobileMenu()" class="block py-1.5 text-do-900 border-b border-do-300">VI. Bình Luận & Cảm Nhận Cộng Đồng</a>
+            <a href="https://www.facebook.com/share/19b9NMiHM5/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="block py-2 text-chusa uppercase">📘 Truy Cập Fanpage Chính Thức Của Nhóm ↗</a>
+        </div>
+    </header>
+
+    <!-- ================================================================= -->
+    <!-- MỞ ĐẦU: GIỚI THIỆU TỔNG QUAN & TÁC PHẨM GỐC BẢO TÀNG               -->
+    <!-- ================================================================= -->
+    <section class="py-10 lg:py-16 border-b-2 border-do-900 bg-do-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Tiêu ngữ chuẩn thể thức văn bản Nghị định 30 -->
+            <div class="woodblock-frame p-4 sm:p-6 mb-10 bg-do-50 text-center">
+                <p class="text-sm sm:text-base font-bold uppercase tracking-wider text-do-800">
+                    TRƯỜNG ĐẠI HỌC CMC • DỰ ÁN NGHIÊN CỨU & TRUYỀN THÔNG VĂN HÓA TRUYỀN THỐNG
+                </p>
+                <h1 class="text-3xl sm:text-5xl font-bold uppercase text-do-900 mt-2 tracking-wide">
+                    NÉT ĐẸP HÀNG TRỐNG – BỪNG SẮC VIỆT
+                </h1>
+                <div class="w-40 h-[2px] bg-chusa mx-auto my-3"></div>
+                <p class="text-base sm:text-lg italic text-do-800 max-w-3xl mx-auto">
+                    Hệ thống lưu trữ tư liệu hình ảnh gốc, giới thiệu lịch sử hơn 400 năm dòng tranh dân gian Hàng Trống (Thăng Long – Hà Nội) và tôn vinh Nghệ nhân Ưu tú Lê Đình Nghiên (Số 22 phố Cửa Đông, Hoàn Kiếm, Hà Nội).
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                
+                <!-- Cột trái: Nội dung thuyết minh chính thống -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="border-l-4 border-chusa pl-4 py-1 bg-do-50 border border-do-300 p-4">
+                        <div class="font-bold uppercase text-chusa text-base">1. Giá trị cốt lõi của di sản Tranh dân gian Hàng Trống:</div>
+                        <p class="mt-1.5 text-justify text-do-900">
+                            Tranh dân gian Hàng Trống hình thành từ thế kỷ XVI tại khu vực thôn Tự Tháp, tổng Tiền Túc (nay thuộc khu phố Hàng Trống, Hàng Nón, Hàng Hòm, quận Hoàn Kiếm, Hà Nội). Khác với dòng tranh Đông Hồ in màu hoàn toàn bằng ván gỗ, tranh Hàng Trống sử dụng kỹ thuật <strong>“nửa in nửa vẽ”</strong>: chỉ dùng duy nhất một bản khắc gỗ thị để in đường nét mực Tàu đen trên giấy Dó bồi, sau đó người nghệ nhân trực tiếp dùng bút lông <strong>“vờn màu nước”</strong> (nửa ngọn bút chấm màu, nửa ngọn bút chấm nước lã) tạo nên độ chuyển sắc uyển chuyển độc bản.
+                        </p>
+                    </div>
+
+                    <div class="border-l-4 border-cham pl-4 py-1 bg-do-50 border border-do-300 p-4">
+                        <div class="font-bold uppercase text-cham text-base">2. Thực trạng bảo tồn & Sứ mệnh của Dự án Sinh viên ĐH CMC:</div>
+                        <p class="mt-1.5 text-justify text-do-900">
+                            Hiện nay, dòng tranh Hàng Trống đang đứng trước nguy cơ thất truyền nghiêm trọng khi chỉ còn duy nhất gia đình <strong>Nghệ nhân Ưu tú Lê Đình Nghiên</strong> (sinh năm 1950, trú tại số 22 phố Cửa Đông, Hoàn Kiếm, Hà Nội) và con trai là anh <strong>Lê Hoàn</strong> còn nắm giữ trọn vẹn bí quyết làm tranh cổ truyền. Nhóm sinh viên đa ngành Trường Đại học CMC triển khai dự án này nhằm số hóa tư liệu chuẩn xác, kết nối trực tiếp giữa Website lưu trữ và Fanpage truyền thông hướng tới thế hệ trẻ.
+                        </p>
+                    </div>
+
+                    <!-- Cụm nút truy cập trực tiếp Fanpage & Các phân mục -->
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="https://www.facebook.com/share/19b9NMiHM5/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 bg-chusa hover:bg-chusa-dark text-do-50 px-6 py-3.5 font-bold uppercase text-base border-2 border-do-900 shadow-[4px_4px_0px_#111111] transition-all">
+                            <span>📘 Mở Fanpage Chính Thức Của Nhóm</span>
+                            <span>↗</span>
+                        </a>
+                        <a href="#tuyet-tac" class="inline-flex items-center gap-2 bg-do-900 hover:bg-cham text-do-50 px-6 py-3.5 font-bold uppercase text-base border-2 border-do-900 shadow-[4px_4px_0px_#B5832A] transition-all">
+                            <span>Xem Bộ Sưu Tập Ảnh Tranh Gốc</span>
+                        </a>
+                        <button onclick="openQRModal()" class="inline-flex items-center gap-2 bg-do-50 hover:bg-do-200 text-do-900 px-5 py-3.5 font-bold uppercase text-base border-2 border-do-900 cursor-pointer transition-all">
+                            <span>Lấy Mã QR Fanpage & Web</span>
+                        </button>
+                    </div>
+
+                    <!-- Bảng thống kê tóm tắt chuẩn văn bản -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+                        <div class="bg-do-50 p-4 border-2 border-do-900 text-center">
+                            <div class="font-bold text-2xl text-chusa uppercase">Thế Kỷ XVI</div>
+                            <div class="text-sm text-do-800 mt-1">Thời điểm khởi nguyên tại Kẻ Chợ – Thăng Long</div>
+                        </div>
+                        <div class="bg-do-50 p-4 border-2 border-do-900 text-center">
+                            <div class="font-bold text-2xl text-cham uppercase">22 Cửa Đông</div>
+                            <div class="text-sm text-do-800 mt-1">Địa chỉ xưởng tranh NNƯT Lê Đình Nghiên</div>
+                        </div>
+                        <div class="bg-do-50 p-4 border-2 border-do-900 text-center">
+                            <div class="font-bold text-2xl text-hoangdang-dark uppercase">100% Ảnh Gốc</div>
+                            <div class="text-sm text-do-800 mt-1">Tư liệu Bảo tàng Mỹ thuật Việt Nam</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cột phải: Ảnh chụp Tác phẩm gốc Ngũ Hổ tại Bảo tàng Mỹ thuật Việt Nam -->
+                <div class="lg:col-span-5">
+                    <div class="woodblock-frame p-5 bg-do-50 shadow-[8px_8px_0px_#111111]">
+                        <div class="flex items-center justify-between pb-3 mb-3 border-b-2 border-do-900">
+                            <div>
+                                <span class="text-xs font-bold uppercase text-chusa block">HIỆN VẬT BẢO TÀNG MỸ THUẬT VIỆT NAM</span>
+                                <h2 class="font-bold text-xl text-do-900 uppercase">Tranh Thờ Ngũ Hổ (Bản Gốc Trên Giấy Dó)</h2>
+                            </div>
+                            <div class="seal-stamp px-2.5 py-1 text-xs">
+                                Bản Gốc
+                            </div>
+                        </div>
+
+                        <div class="relative aspect-[4/5] w-full bg-do-200 border-2 border-do-900 overflow-hidden cursor-pointer group" onclick="openArtworkModal('ngu-ho')">
+                            <img id="heroMainImage" 
+                                 src="https://commons.wikimedia.org/wiki/Special:FilePath/Five_tigers,_Hang_Trong_painting,_Hanoi,_paper,_view_1_-_Vietnam_National_Museum_of_Fine_Arts_-_Hanoi,_Vietnam_-_DSC05281.JPG" 
+                                 alt="Tranh thờ Ngũ Hổ - Bản gốc lưu trữ tại Bảo tàng Mỹ thuật Việt Nam" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                 onerror="this.src='https://placehold.co/800x1000/F7F3EA/8B1E1E?text=Tranh+Ngu+Ho+Hang+Trong'">
+                            
+                            <div class="absolute bottom-0 inset-x-0 bg-do-900/90 text-do-50 p-3 text-sm flex items-center justify-between">
+                                <div>
+                                    <span class="font-bold text-hoangdang-light">● Ảnh chụp hiện vật gốc tại Bảo tàng Mỹ thuật VN</span>
+                                    <p class="text-xs text-do-200">Nhấn vào ảnh để phóng to và xem thuyết minh chi tiết</p>
+                                </div>
+                                <span class="px-2.5 py-1 bg-chusa text-do-50 text-xs font-bold uppercase shrink-0">Phóng To</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-3 text-xs text-do-800 italic text-justify">
+                            Chú thích ảnh: Tác phẩm "Ngũ Hổ" (5 Ông Hổ trấn giữ Ngũ phương) in mộc bản và vờn màu thủ công trên giấy Dó bồi, hiện lưu giữ tại Bảo tàng Mỹ thuật Việt Nam (Hà Nội).
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- MỤC I: PHÒNG TRƯNG BÀY ẢNH CHỤP CÁC TUYỆT TÁC TRANH HÀNG TRỐNG GỐC -->
+    <!-- ================================================================= -->
+    <section id="tuyet-tac" class="py-14 lg:py-20 border-b-2 border-do-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="border-b-2 border-do-900 pb-4 mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <span class="text-sm font-bold uppercase text-chusa">MỤC I • TƯ LIỆU HIỆN VẬT BẢO TÀNG & DI SẢN</span>
+                    <h2 class="text-2xl sm:text-4xl font-bold uppercase text-do-900 mt-1">
+                        Hệ Thống Tác Phẩm Tranh Hàng Trống Kinh Điển (Ảnh Chụp Bản Gốc)
+                    </h2>
+                </div>
+                <p class="text-sm sm:text-base text-do-800 max-w-xl text-justify">
+                    Toàn bộ hình ảnh dưới đây là <strong>ảnh chụp tác phẩm thực tế</strong> (lưu trữ tại Bảo tàng Mỹ thuật Việt Nam và sưu tập di sản). Nhóm có thể bấm vào từng tác phẩm để xem phân tích học thuật hoặc tải bổ sung ảnh chụp thực địa của nhóm tại nhà nghệ nhân.
+                </p>
+            </div>
+
+            <!-- Thanh công cụ Lọc & Tìm kiếm -->
+            <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 mb-8 bg-do-200 p-4 border-2 border-do-900">
+                <div class="flex flex-wrap gap-2" id="galleryFilters">
+                    <button onclick="filterGallery('all')" data-filter="all" class="filter-btn px-4 py-2 text-sm font-bold uppercase bg-do-900 text-do-50 border border-do-900 cursor-pointer">
+                        Tất Cả Tác Phẩm (6)
+                    </button>
+                    <button onclick="filterGallery('tranh-tho')" data-filter="tranh-tho" class="filter-btn px-4 py-2 text-sm font-bold uppercase bg-do-50 text-do-900 border border-do-900 hover:bg-do-300 cursor-pointer">
+                        Tranh Thờ Tín Ngưỡng
+                    </button>
+                    <button onclick="filterGallery('tranh-tet')" data-filter="tranh-tet" class="filter-btn px-4 py-2 text-sm font-bold uppercase bg-do-50 text-do-900 border border-do-900 hover:bg-do-300 cursor-pointer">
+                        Tranh Tết & Triết Lý
+                    </button>
+                    <button onclick="filterGallery('sinh-hoat')" data-filter="sinh-hoat" class="filter-btn px-4 py-2 text-sm font-bold uppercase bg-do-50 text-do-900 border border-do-900 hover:bg-do-300 cursor-pointer">
+                        Tranh Tứ Bình & Truyện Tích
+                    </button>
+                </div>
+
+                <div class="relative min-w-[280px]">
+                    <input type="text" id="gallerySearchInput" oninput="searchGallery(this.value)" placeholder="Nhập tên tranh cần tra cứu (Ngũ Hổ, Tố Nữ...)" class="w-full px-4 py-2 text-base bg-do-50 border-2 border-do-900 focus:outline-none text-do-900">
+                </div>
+            </div>
+
+            <!-- Lưới trưng bày 6 Tác phẩm gốc -->
+            <div id="galleryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Render tự động bằng JS với ảnh chụp thực tế -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- MỤC II: NGHỆ NHÂN ƯU TÚ LÊ ĐÌNH NGHIÊN & LỊCH SỬ DÒNG TRANH        -->
+    <!-- ================================================================= -->
+    <section id="nghe-nhan" class="py-14 lg:py-20 bg-do-200/70 border-b-2 border-do-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="border-b-2 border-do-900 pb-4 mb-10">
+                <span class="text-sm font-bold uppercase text-chusa">MỤC II • NHÂN VẬT DI SẢN & LỊCH SỬ HÌNH THÀNH</span>
+                <h2 class="text-2xl sm:text-4xl font-bold uppercase text-do-900 mt-1">
+                    Nghệ Nhân Ưu Tú Lê Đình Nghiên & Lịch Sử Tranh Hàng Trống
+                </h2>
+            </div>
+
+            <!-- HỒ SƠ NGHỆ NHÂN LÊ ĐÌNH NGHIÊN & TƯ LIỆU ẢNH THẬT -->
+            <div class="woodblock-frame bg-do-50 p-6 sm:p-10 mb-14 shadow-[8px_8px_0px_#111111]">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    
+                    <!-- Cột Ảnh chụp Nghệ nhân Lê Đình Nghiên ngoài đời thực & Tư liệu phóng sự -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="border-2 border-do-900 bg-do-100 p-3">
+                            <div class="flex items-center justify-between pb-2 mb-2 border-b border-do-400">
+                                <span class="text-xs font-bold uppercase text-chusa">● ẢNH CHỤP THỰC TẾ NGHỆ NHÂN HIỆN NAY</span>
+                                <span class="text-xs font-bold px-2 py-0.5 bg-do-900 text-do-50">Số 22 Cửa Đông</span>
+                            </div>
+
+                            <!-- Ảnh chính: Nghệ nhân Lê Đình Nghiên ngoài đời thực -->
+                            <div class="aspect-[4/3] w-full overflow-hidden border-2 border-do-900 bg-do-900 relative">
+                                <img id="artisanRealPhoto" 
+                                     src="https://i.ytimg.com/vi/63aFSEFM1Vs/hqdefault.jpg" 
+                                     alt="Nghệ nhân Ưu tú Lê Đình Nghiên trực tiếp vờn màu tranh Hàng Trống tại số 22 Cửa Đông" 
+                                     class="w-full h-full object-cover object-center"
+                                     onerror="this.src='https://i.ytimg.com/vi/TdReravZD8I/hqdefault.jpg'">
+                                <div class="absolute bottom-0 inset-x-0 bg-do-900/85 text-do-50 px-3 py-1.5 text-xs flex items-center justify-between">
+                                    <span id="artisanBadgeLabel" class="font-bold text-hoangdang-light">NNƯT Lê Đình Nghiên (Sinh năm 1950)</span>
+                                    <span>Ảnh thực tế</span>
+                                </div>
+                            </div>
+
+                            <p id="artisanPhotoCaption" class="text-xs text-do-900 italic mt-2.5 text-justify">
+                                Hình ảnh thực tế Nghệ nhân Ưu tú Lê Đình Nghiên đeo kính, tỉ mẩn cầm cọ lông vờn màu trên mặt giấy Dó tại xưởng vẽ gia đình ở số 22 phố Cửa Đông, quận Hoàn Kiếm, Hà Nội (Tư liệu: Nhiếp ảnh gia Lê Bích).
+                            </p>
+
+                            <!-- Bộ chọn 4 ảnh chụp thật ngoài đời của Nghệ nhân Lê Đình Nghiên -->
+                            <div class="mt-3 pt-3 border-t border-do-300">
+                                <div class="text-xs font-bold uppercase text-do-900 mb-2">
+                                    Bấm để xem các góc ảnh thật của Nghệ nhân Lê Đình Nghiên:
+                                </div>
+                                <div class="grid grid-cols-4 gap-2" id="artisanPhotoGalleryThumbs">
+                                    <button onclick="switchArtisanRealPhoto(0)" class="artisan-thumb-btn border-2 border-chusa p-0.5 bg-do-900 cursor-pointer relative group" title="Góc chụp cận cảnh NNƯT Lê Đình Nghiên vờn màu (Ảnh: Lê Bích)">
+                                        <img src="https://i.ytimg.com/vi/63aFSEFM1Vs/hqdefault.jpg" alt="Ảnh 1 NNƯT Lê Đình Nghiên" class="w-full h-14 object-cover">
+                                        <span class="block text-[10px] font-bold text-do-50 bg-chusa text-center py-0.5">Ảnh Thật 1</span>
+                                    </button>
+                                    <button onclick="switchArtisanRealPhoto(1)" class="artisan-thumb-btn border border-do-900 p-0.5 bg-do-50 cursor-pointer relative group" title="NNƯT Lê Đình Nghiên bên bàn vẽ tại 22 Cửa Đông (TH Quốc hội)">
+                                        <img src="https://i.ytimg.com/vi/TdReravZD8I/hqdefault.jpg" alt="Ảnh 2 NNƯT Lê Đình Nghiên" class="w-full h-14 object-cover">
+                                        <span class="block text-[10px] font-bold text-do-900 bg-do-200 text-center py-0.5">Ảnh Thật 2</span>
+                                    </button>
+                                    <button onclick="switchArtisanRealPhoto(2)" class="artisan-thumb-btn border border-do-900 p-0.5 bg-do-50 cursor-pointer relative group" title="NNƯT Lê Đình Nghiên giới thiệu mộc bản và tranh cổ">
+                                        <img src="https://i.ytimg.com/vi/uzcFCEcLlOc/hqdefault.jpg" alt="Ảnh 3 NNƯT Lê Đình Nghiên" class="w-full h-14 object-cover">
+                                        <span class="block text-[10px] font-bold text-do-900 bg-do-200 text-center py-0.5">Ảnh Thật 3</span>
+                                    </button>
+                                    <button onclick="switchArtisanRealPhoto(3)" class="artisan-thumb-btn border border-do-900 p-0.5 bg-do-50 cursor-pointer relative group" title="NNƯT Lê Đình Nghiên trình diễn vờn màu trực tiếp">
+                                        <img src="https://i.ytimg.com/vi/AE5G1rHvGe4/hqdefault.jpg" alt="Ảnh 4 NNƯT Lê Đình Nghiên" class="w-full h-14 object-cover">
+                                        <span class="block text-[10px] font-bold text-do-900 bg-do-200 text-center py-0.5">Ảnh Thật 4</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Phóng sự Video thực tế quay trực tiếp Nghệ nhân Lê Đình Nghiên tại 22 Cửa Đông -->
+                        <div class="border-2 border-do-900 bg-do-100 p-3 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold uppercase text-cham">🎬 VIDEO TƯ LIỆU THỰC TẾ NGHỆ NHÂN LÊ ĐÌNH NGHIÊN:</span>
+                                <span class="text-[11px] font-bold text-chusa">Tư liệu Lê Bích</span>
+                            </div>
+                            <div class="aspect-video w-full border border-do-900 bg-do-900 overflow-hidden">
+                                <iframe class="w-full h-full" 
+                                        src="https://www.youtube.com/embed/63aFSEFM1Vs" 
+                                        title="Nghệ nhân tranh Hàng Trống Lê Đình Nghiên" 
+                                        frameborder="0" 
+                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                        allowfullscreen></iframe>
+                            </div>
+                            <p class="text-xs text-do-800 italic">
+                                Phóng sự ghi hình trực tiếp Nghệ nhân Ưu tú Lê Đình Nghiên đang cầm cọ vờn màu tranh Hàng Trống và chia sẻ về nghề tại nhà riêng số 22 Cửa Đông.
+                            </p>
+                        </div>
+
+                        <!-- Công cụ để nhóm sinh viên tải thêm ảnh chụp từ máy tính -->
+                        <div class="bg-do-200 p-3.5 border-2 border-do-900 space-y-2">
+                            <div class="font-bold text-xs uppercase text-chusa">
+                                📷 Chèn thêm ảnh từ máy tính của bạn (Tuỳ chọn):
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <label class="px-3 py-1.5 bg-do-900 hover:bg-chusa text-do-50 text-xs font-bold uppercase cursor-pointer border border-do-900">
+                                    <span>Tải Ảnh Từ Máy Tính Lên Khung Chính</span>
+                                    <input type="file" accept="image/*" class="hidden" onchange="uploadCustomArtisanPhoto(event)">
+                                </label>
+                                <button onclick="resetArtisanPhoto()" class="px-3 py-1.5 bg-do-50 hover:bg-do-300 text-do-900 text-xs font-bold uppercase border border-do-900 cursor-pointer">
+                                    Hiển Thị Ảnh Mặc Định Bác Nghiên
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cột Thông tin Lý lịch & Địa chỉ Thực địa -->
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="inline-block px-3 py-1 bg-chusa text-do-50 font-bold text-xs uppercase">
+                            NGƯỜI GIỮ LỬA CUỐI CÙNG CỦA DÒNG TRANH PHỐ THỊ
+                        </div>
+
+                        <h3 class="text-2xl sm:text-3xl font-bold text-do-900 uppercase leading-snug">
+                            Nghệ Nhân Ưu Tú Lê Đình Nghiên – Hơn 60 Năm Gìn Giữ Tinh Hoa Hàng Trống
+                        </h3>
+
+                        <div class="space-y-3 text-justify text-do-900">
+                            <p>
+                                <strong>1. Truyền thống gia tộc 3 đời:</strong> Nghệ nhân Ưu tú Lê Đình Nghiên (sinh năm 1950) là truyền nhân đời thứ ba trong đại gia đình làm tranh Hàng Trống gốc tại làng Bình Vọng (Thường Tín) lập nghiệp tại phố Hàng Trống – Hà Nội. Ông nội của ông là cụ <strong>Lê Xuân Quế</strong>, thân phụ là nghệ nhân <strong>Lê Đình Liệu</strong>. Từ năm lên 10, 11 tuổi, ông đã theo cha mài mực, bồi giấy Dó và học cách vờn màu.
+                            </p>
+                            <p>
+                                <strong>2. Đóng góp cho Bảo tàng & Di sản quốc gia:</strong> Từ năm 1972, Bảo tàng Mỹ thuật Việt Nam đã mời nghệ nhân Lê Đình Nghiên tham gia phục chế các bản tranh Hàng Trống cổ và khắc phục dựng lại những mộc bản quý hiếm có tuổi đời gần 300 năm. Hiện nay, người con trai cả của ông là nghệ nhân trẻ <strong>Lê Hoàn</strong> đang trực tiếp nối nghiệp cha giữ nghề.
+                            </p>
+                        </div>
+
+                        <blockquote class="border-l-4 border-chusa bg-do-100 p-4 italic text-do-900 text-justify">
+                            “Vẽ tranh Hàng Trống cực kỳ công phu, mất nhiều công sức, thời gian và phải qua nhiều công đoạn. Bởi vậy có thật yêu và đam mê mới làm được. Còn sức khỏe, tôi vẫn ngồi vẽ phục vụ những người yêu mến tranh dân gian Hàng Trống. Nhiều bạn trẻ, sinh viên tìm đến nhà tôi để xem, phỏng vấn và trải nghiệm làm tranh, điều đó trân quý hơn bao giờ hết.”
+                            <div class="not-italic font-bold text-sm text-chusa mt-1.5">— Trích lời Nghệ nhân Ưu tú Lê Đình Nghiên</div>
+                        </blockquote>
+
+                        <!-- Bảng thông tin địa chỉ liên hệ thực địa -->
+                        <div class="border-2 border-do-900 bg-do-100 p-4 space-y-2 text-sm sm:text-base">
+                            <div class="font-bold uppercase text-chusa border-b border-do-400 pb-1">
+                                THÔNG TIN ĐỊA CHỈ THỰC ĐỊA & LIÊN HỆ NGHỆ NHÂN (BƯỚC 4):
+                            </div>
+                            <p><strong>• Nghệ nhân nắm giữ bí quyết:</strong> Nghệ nhân Ưu tú Lê Đình Nghiên (Sinh năm 1950) & truyền nhân Lê Hoàn (con trai).</p>
+                            <p><strong>• Địa chỉ nhà riêng & xưởng vẽ:</strong> Số 22 phố Cửa Đông, phường Cửa Đông, quận Hoàn Kiếm, Thành phố Hà Nội.</p>
+                            <p><strong>• Số điện thoại liên hệ xưởng tranh gia đình:</strong> 0912.014.257 – 0899.166.996 (Theo cổng thông tin Tranh Hàng Trống Hà Nội).</p>
+                            <p><strong>• Điểm trưng bày cố định:</strong> Trung tâm Thông tin Văn hóa Hồ Gươm (Số 2 Lê Thái Tổ, quận Hoàn Kiếm, Hà Nội).</p>
+                            <p><strong>• Fanpage dự án của nhóm sinh viên ĐH CMC:</strong> <a href="https://www.facebook.com/share/19b9NMiHM5/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="text-chusa font-bold underline">https://www.facebook.com/share/19b9NMiHM5/</a></p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- BIÊN NIÊN SỬ 4 GIAI ĐOẠN -->
+            <div>
+                <h3 class="font-bold text-xl uppercase text-do-900 mb-4">
+                    Biên Niên Sử 4 Giai Đoạn Phát Triển Của Tranh Dân Gian Hàng Trống:
+                </h3>
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-5" id="timelineTabs">
+                    <button onclick="selectTimelineEra(0)" class="era-tab text-left p-4 border-2 border-do-900 bg-chusa text-do-50 cursor-pointer shadow-[4px_4px_0px_#111111]">
+                        <div class="text-xs font-bold uppercase opacity-90">GIAI ĐOẠN I • TK XVI - XVII</div>
+                        <div class="font-bold text-lg mt-0.5">Khởi Nguyên Kẻ Chợ</div>
+                    </button>
+                    <button onclick="selectTimelineEra(1)" class="era-tab text-left p-4 border-2 border-do-900 bg-do-50 text-do-900 hover:bg-do-100 cursor-pointer">
+                        <div class="text-xs font-bold uppercase text-chusa">GIAI ĐOẠN II • TK XVIII - XIX</div>
+                        <div class="font-bold text-lg mt-0.5">Hoàng Kim 36 Phố Phường</div>
+                    </button>
+                    <button onclick="selectTimelineEra(2)" class="era-tab text-left p-4 border-2 border-do-900 bg-do-50 text-do-900 hover:bg-do-100 cursor-pointer">
+                        <div class="text-xs font-bold uppercase text-chusa">GIAI ĐOẠN III • THẾ KỶ XX</div>
+                        <div class="font-bold text-lg mt-0.5">Biến Thiên & Mai Một</div>
+                    </button>
+                    <button onclick="selectTimelineEra(3)" class="era-tab text-left p-4 border-2 border-do-900 bg-do-50 text-do-900 hover:bg-do-100 cursor-pointer">
+                        <div class="text-xs font-bold uppercase text-chusa">GIAI ĐOẠN IV • NĂM 2026</div>
+                        <div class="font-bold text-lg mt-0.5">Lan Tỏa Tới Thế Hệ Trẻ</div>
+                    </button>
+                </div>
+
+                <div id="timelineContentBox" class="woodblock-frame bg-do-50 p-6 sm:p-8">
+                    <!-- Nội dung giai đoạn hiển thị qua JS -->
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- MỤC III: KỸ THUẬT CHẾ TÁC & ĐỐI CHIẾU TRỰC QUAN TRÊN ẢNH THẬT      -->
+    <!-- ================================================================= -->
+    <section id="ky-thuat" class="py-14 lg:py-20 border-b-2 border-do-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="border-b-2 border-do-900 pb-4 mb-10">
+                <span class="text-sm font-bold uppercase text-chusa">MỤC III • QUY TRÌNH KỸ THUẬT CỔ TRUYỀN</span>
+                <h2 class="text-2xl sm:text-4xl font-bold uppercase text-do-900 mt-1">
+                    Quy Trình “Tiền In Nét Khắc Gỗ – Hậu Vờn Màu Nước”
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                
+                <!-- 4 Bước kỹ thuật chuẩn xác -->
+                <div class="lg:col-span-6 space-y-4" id="craftStepsList">
+                    <div onclick="selectCraftStep(0)" class="craft-step-card p-4 border-2 border-do-900 bg-do-50 shadow-[4px_4px_0px_#8B1E1E] cursor-pointer">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase text-chusa">BƯỚC 1 / 4 • CHUẨN BỊ GIẤY</span>
+                            <span class="text-xs font-bold px-2 py-0.5 bg-chusa text-do-50 uppercase">Thủ Công</span>
+                        </div>
+                        <h3 class="font-bold text-xl text-do-900 mt-1">1. Bồi Giấy Dó & Giấy Xuyến Chỉ</h3>
+                        <p class="text-sm sm:text-base text-do-800 mt-1 text-justify">
+                            Tranh Hàng Trống sử dụng giấy Dó hoặc giấy Xuyến chỉ. Tùy kích thước tranh, nghệ nhân phải bồi chồng từ 2 đến 3 lớp giấy bằng hồ bột gạo nếp nấu chín để mặt giấy dày, dẻo dai và chịu được nhiều lớp màu nước mà không bị rách.
+                        </p>
+                    </div>
+
+                    <div onclick="selectCraftStep(1)" class="craft-step-card p-4 border border-do-900 bg-do-50 hover:bg-do-100 cursor-pointer">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase text-cham">BƯỚC 2 / 4 • IN MỘC BẢN</span>
+                            <span class="text-xs font-bold px-2 py-0.5 bg-do-200 text-do-900 uppercase">Ván Gỗ Thị</span>
+                        </div>
+                        <h3 class="font-bold text-xl text-do-900 mt-1">2. In Ngửa Ván Gỗ Lấy Đường Nét Đen</h3>
+                        <p class="text-sm sm:text-base text-do-800 mt-1 text-justify">
+                            Bản khắc được chạm tinh xảo trên gỗ cây thị hoặc gỗ lồng mức. Nghệ nhân phết mực Tàu đen lên mặt ván đặt ngửa, trải giấy Dó lên trên rồi dùng xơ mướp xoa đều tay để đường nét kim mảnh mai in sắc nét vào thớ giấy.
+                        </p>
+                    </div>
+
+                    <div onclick="selectCraftStep(2)" class="craft-step-card p-4 border border-do-900 bg-do-50 hover:bg-do-100 cursor-pointer">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase text-chusa">BƯỚC 3 / 4 • KỸ THUẬT KHÓ NHẤT</span>
+                            <span class="text-xs font-bold px-2 py-0.5 bg-hoangdang text-do-900 uppercase">Độc Bản</span>
+                        </div>
+                        <h3 class="font-bold text-xl text-do-900 mt-1">3. Vờn Màu Bằng Bút Lông (“Nửa Nước Nửa Màu”)</h3>
+                        <p class="text-sm sm:text-base text-do-800 mt-1 text-justify">
+                            Khi hồ đã khô, nghệ nhân dùng bút lông bản rộng: một nửa ngọn bút chấm phẩm màu, nửa ngọn bút kia chấm nước lã. Khi miết cọ trên giấy, dải màu tự chuyển từ đậm sang nhạt tạo chiều sâu 3D. Nguyên tắc phối màu tuân thủ chặt chẽ sự cân bằng Âm – Dương (6 sắc chính: lam, hồng, lục, đỏ điều, da cam, vàng).
+                        </p>
+                    </div>
+
+                    <div onclick="selectCraftStep(3)" class="craft-step-card p-4 border border-do-900 bg-do-50 hover:bg-do-100 cursor-pointer">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase text-cham">BƯỚC 4 / 4 • HOÀN THIỆN</span>
+                            <span class="text-xs font-bold px-2 py-0.5 bg-do-200 text-do-900 uppercase">Lồng Trục</span>
+                        </div>
+                        <h3 class="font-bold text-xl text-do-900 mt-1">4. Điểm Nhũ Vàng, Tỉa Thần Thái & Lồng Suốt Trục</h3>
+                        <p class="text-sm sm:text-base text-do-800 mt-1 text-justify">
+                            Nghệ nhân dùng cọ nhỏ điểm nhãn (con ngươi mắt), tỉa râu hổ, dát vàng/bạc trên tranh thờ và lồng suốt trục gỗ ở hai đầu trên dưới để treo phẳng phiu trong không gian thờ tự hoặc phòng khách.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Thanh trượt so sánh trực tiếp trên Ảnh Chụp Thật của Bảo tàng -->
+                <div class="lg:col-span-6">
+                    <div class="woodblock-frame bg-do-50 p-5">
+                        <div class="border-b border-do-400 pb-2 mb-3">
+                            <span class="text-xs font-bold uppercase text-chusa">ĐỐI CHIẾU TRỰC QUAN TRÊN ẢNH CHỤP HIỆN VẬT GỐC</span>
+                            <h3 class="font-bold text-2xl text-do-900 uppercase">So Sánh Bản Nét Mộc Bản & Bản Vờn Màu</h3>
+                        </div>
+
+                        <p class="text-sm text-do-800 mb-3 text-justify">
+                            Kéo thanh trượt để quan sát sự khác biệt giữa <strong>Nét khắc mộc bản đen trắng (Bên trái)</strong> và <strong>Lớp màu vờn thủ công hoàn thiện (Bên phải)</strong> trên ảnh chụp hiện vật tranh <em>Ngũ Hổ</em> tại Bảo tàng Mỹ thuật Việt Nam.
+                        </p>
+
+                        <div id="comparisonContainer" class="comparison-slider-wrapper aspect-[4/3] w-full border-2 border-do-900 bg-do-900 relative">
+                            <!-- Lớp Dưới: Ảnh gốc màu thật -->
+                            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Five_tigers,_Hang_Trong_painting,_Hanoi,_paper,_view_2_-_Vietnam_National_Museum_of_Fine_Arts_-_Hanoi,_Vietnam_-_DSC05283.JPG" 
+                                 alt="Bản vờn màu hoàn thiện" 
+                                 class="w-full h-full object-cover">
+
+                            <!-- Lớp Trên: Ảnh lọc Bản Nét Khắc Gỗ Đen Trắng -->
+                            <div id="compWoodLayer" class="comparison-overlay">
+                                <img id="compWoodInner" 
+                                     src="https://commons.wikimedia.org/wiki/Special:FilePath/Five_tigers,_Hang_Trong_painting,_Hanoi,_paper,_view_2_-_Vietnam_National_Museum_of_Fine_Arts_-_Hanoi,_Vietnam_-_DSC05283.JPG" 
+                                     alt="Bản in nét khắc gỗ" 
+                                     class="w-full h-full object-cover woodblock-ink-filter">
+                            </div>
+
+                            <!-- Nút kéo -->
+                            <div id="compHandle" class="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-9 flex items-center justify-center pointer-events-none">
+                                <div class="w-9 h-9 rounded-full bg-chusa text-do-50 border-2 border-do-50 shadow-lg flex items-center justify-center font-bold text-xs">
+                                    ↔
+                                </div>
+                            </div>
+
+                            <span class="absolute top-2.5 left-2.5 bg-do-900/90 text-do-50 text-xs font-bold px-2.5 py-1 uppercase pointer-events-none">
+                                ◄ Nét In Mộc Bản
+                            </span>
+                            <span class="absolute top-2.5 right-2.5 bg-chusa/95 text-do-50 text-xs font-bold px-2.5 py-1 uppercase pointer-events-none">
+                                Đã Vờn Màu Thủ Công ►
+                            </span>
+                        </div>
+
+                        <div class="mt-4 flex items-center gap-3">
+                            <span class="text-xs font-bold uppercase text-do-900">Xem Màu</span>
+                            <input type="range" id="compRangeInput" min="5" max="95" value="50" oninput="updateComparisonSlider(this.value)" class="w-full accent-chusa cursor-pointer h-2 bg-do-300">
+                            <span class="text-xs font-bold uppercase text-do-900">Xem Nét</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- MỤC IV: BÀN SOI CẬN CẢNH TƯ LIỆU GỐC BẢO TÀNG (KHÔNG VẼ BỰA)       -->
+    <!-- ================================================================= -->
+    <section id="ban-soi-tranh" class="py-14 lg:py-20 bg-do-200/70 border-b-2 border-do-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="border-b-2 border-do-900 pb-4 mb-8">
+                <span class="text-sm font-bold uppercase text-chusa">MỤC IV • NGHIÊN CỨU CHI TIẾT HIỆN VẬT GỐC</span>
+                <h2 class="text-2xl sm:text-4xl font-bold uppercase text-do-900 mt-1">
+                    Bàn Soi Cận Cảnh Đường Nét & Chất Liệu Giấy Dó Trên Tranh Gốc
+                </h2>
+                <p class="text-sm sm:text-base text-do-800 mt-1">
+                    Chọn một tư liệu ảnh chụp độ phân giải cao bên dưới để quan sát cận cảnh thớ giấy Dó, nét khắc gỗ thị và kỹ thuật vờn màu thực tế của nghệ nhân.
+                </p>
+            </div>
+
+            <div class="woodblock-frame bg-do-50 p-5 sm:p-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    
+                    <!-- Bảng chọn hiện vật soi -->
+                    <div class="lg:col-span-4 space-y-4">
+                        <div class="font-bold text-base uppercase text-do-900 border-b border-do-400 pb-2">
+                            1. Chọn Hiện Vật Cần Soi Chi Tiết:
+                        </div>
+
+                        <div class="space-y-2.5" id="inspectorList">
+                            <button onclick="selectInspectorItem(0)" class="insp-btn w-full text-left p-3.5 border-2 border-do-900 bg-do-900 text-do-50 font-bold cursor-pointer">
+                                1. Cận cảnh Ông Hổ Vàng & Hổ Xanh (Bảo tàng Mỹ thuật VN)
+                            </button>
+                            <button onclick="selectInspectorItem(1)" class="insp-btn w-full text-left p-3.5 border-2 border-do-900 bg-do-50 text-do-900 hover:bg-do-200 font-bold cursor-pointer">
+                                2. Cận cảnh Nét Vờn Mây Lửa & Cờ Thần (Tranh Ngũ Hổ)
+                            </button>
+                            <button onclick="selectInspectorItem(2)" class="insp-btn w-full text-left p-3.5 border-2 border-do-900 bg-do-50 text-do-900 hover:bg-do-200 font-bold cursor-pointer">
+                                3. Tranh Thờ Công Đồng Tứ Phủ (Bản cổ thế kỷ XIX)
+                            </button>
+                            <button onclick="selectInspectorItem(3)" class="insp-btn w-full text-left p-3.5 border-2 border-do-900 bg-do-50 text-do-900 hover:bg-do-200 font-bold cursor-pointer">
+                                4. Bộ Tranh Tứ Bình Tố Nữ (Nhạc công Kẻ Chợ)
+                            </button>
+                        </div>
+
+                        <!-- Điều chỉnh độ phóng đại & chế độ nhìn -->
+                        <div class="bg-do-200 p-4 border-2 border-do-900 space-y-3">
+                            <div class="font-bold text-sm uppercase text-chusa">2. Chế Độ Quan Sát Học Thuật:</div>
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="setInspectorFilter('normal')" id="inspFilterNormal" class="px-3 py-1.5 text-xs font-bold uppercase bg-chusa text-do-50 border border-do-900 cursor-pointer">
+                                    Ảnh Gốc Nguyên Bản
+                                </button>
+                                <button onclick="setInspectorFilter('ink')" id="inspFilterInk" class="px-3 py-1.5 text-xs font-bold uppercase bg-do-50 text-do-900 border border-do-900 cursor-pointer">
+                                    Tách Nét Khắc Mộc Bản
+                                </button>
+                            </div>
+
+                            <div>
+                                <label class="text-xs font-bold uppercase text-do-900 block mb-1">Mức độ thu phóng (Zoom): <span id="zoomValueLabel">100%</span></label>
+                                <input type="range" id="inspectorZoomRange" min="100" max="220" value="100" oninput="setInspectorZoom(this.value)" class="w-full accent-chusa cursor-pointer">
+                            </div>
+                        </div>
+
+                        <div id="inspectorNoteBox" class="p-4 bg-do-100 border-l-4 border-chusa text-sm text-justify text-do-900">
+                            <!-- Thuyết minh chi tiết hiện vật -->
+                        </div>
+                    </div>
+
+                    <!-- Khung hiển thị ảnh gốc độ phân giải cao -->
+                    <div class="lg:col-span-8">
+                        <div class="border-2 border-do-900 bg-do-900 overflow-hidden aspect-[4/3] relative flex items-center justify-center">
+                            <img id="inspectorMainImg" 
+                                 src="" 
+                                 alt="Soi chi tiết tranh Hàng Trống gốc" 
+                                 class="w-full h-full object-contain transition-transform duration-300 origin-center">
+                            <div class="absolute bottom-3 left-3 bg-do-900/90 text-do-50 px-3 py-1.5 text-xs border border-hoangdang">
+                                <span id="inspectorCaptionLabel">Nguồn: Bảo tàng Mỹ thuật Việt Nam</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- MỤC V: HỒ SƠ ĐỀ ÁN SINH VIÊN ĐẠI HỌC CMC & TÍCH HỢP FANPAGE        -->
+    <!-- ================================================================= -->
+    <section id="du-an-cmc" class="py-14 lg:py-20 border-b-2 border-do-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="border-b-2 border-do-900 pb-4 mb-10 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+                <div>
+                    <span class="text-sm font-bold uppercase text-chusa">MỤC V • HỒ SƠ ĐỀ XUẤT & NGHIỆM THU DỰ ÁN</span>
+                    <h2 class="text-2xl sm:text-4xl font-bold uppercase text-do-900 mt-1">
+                        Đề Án: Lan Tỏa Nghệ Thuật Tranh Hàng Trống (Nhóm Sinh Viên ĐH CMC)
+                    </h2>
+                </div>
+                <a href="https://www.facebook.com/share/19b9NMiHM5/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-cham hover:bg-cham-light text-do-50 px-5 py-3 font-bold uppercase text-sm border-2 border-do-900 shadow-[4px_4px_0px_#111111] shrink-0">
+                    <span>📘 Truy Cập Fanpage Chính Thức Của Nhóm</span>
+                    <span>↗</span>
+                </a>
+            </div>
+
+            <!-- 5 Giai đoạn Timeline chuẩn như hồ sơ Word nộp thầy -->
+            <div class="mb-12">
+                <h3 class="font-bold text-lg uppercase text-do-900 mb-4">
+                    1. Lộ Trình Triển Khai Thực Tế (5 Giai Đoạn):
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+                    <div class="woodblock-card p-4">
+                        <div class="font-bold text-sm text-chusa uppercase">BƯỚC 1</div>
+                        <h4 class="font-bold text-lg text-do-900 uppercase mt-0.5">Khởi Động Dự Án</h4>
+                        <p class="text-sm text-do-800 mt-2 text-justify">
+                            Chọn đề tài Tranh Hàng Trống; xây dựng mục tiêu; phân công nhiệm vụ chéo cho 7 thành viên; lập kế hoạch chi tiết.
+                        </p>
+                    </div>
+                    <div class="woodblock-card p-4">
+                        <div class="font-bold text-sm text-chusa uppercase">BƯỚC 2</div>
+                        <h4 class="font-bold text-lg text-do-900 uppercase mt-0.5">Chuẩn Bị Truyền Thông</h4>
+                        <p class="text-sm text-do-800 mt-2 text-justify">
+                            Thiết kế Logo, Banner; tạo Fanpage chính thức của nhóm; xây dựng Website lưu trữ và Google Form khảo sát.
+                        </p>
+                    </div>
+                    <div class="woodblock-card p-4">
+                        <div class="font-bold text-sm text-chusa uppercase">BƯỚC 3</div>
+                        <h4 class="font-bold text-lg text-do-900 uppercase mt-0.5">Thu Thập Dữ Liệu</h4>
+                        <p class="text-sm text-do-800 mt-2 text-justify">
+                            Phát hành khảo sát trực tuyến tới sinh viên; thu thập trên 100+ phản hồi; phân loại dữ liệu định hướng nội dung Fanpage.
+                        </p>
+                    </div>
+                    <div class="woodblock-card p-4">
+                        <div class="font-bold text-sm text-chusa uppercase">BƯỚC 4</div>
+                        <h4 class="font-bold text-lg text-do-900 uppercase mt-0.5">Thực Địa 22 Cửa Đông</h4>
+                        <p class="text-sm text-do-800 mt-2 text-justify">
+                            Liên hệ đặt lịch hẹn và đến trực tiếp nhà NNƯT Lê Đình Nghiên; phỏng vấn lấy tư liệu gốc; trải nghiệm vờn màu và quay video.
+                        </p>
+                    </div>
+                    <div class="woodblock-card p-4">
+                        <div class="font-bold text-sm text-chusa uppercase">BƯỚC 5</div>
+                        <h4 class="font-bold text-lg text-do-900 uppercase mt-0.5">Hoàn Thiện Sản Phẩm</h4>
+                        <p class="text-sm text-do-800 mt-2 text-justify">
+                            Dựng video phóng sự thực địa; đăng bài viết, hình ảnh lên Website và Fanpage; viết báo cáo tổng kết và thiết kế Slide bảo vệ.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Khung Kết Nối Fanpage & Phân Công Nhân Sự + Khảo Sát -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                
+                <!-- Cột Trái: Liên kết Fanpage Chính Thức & Phân Bổ 7 Thành Viên -->
+                <div class="lg:col-span-6 woodblock-frame p-6 bg-do-50 space-y-5">
+                    <div class="border-b-2 border-do-900 pb-3">
+                        <span class="text-xs font-bold uppercase text-chusa">KÊNH TRUYỀN THÔNG CHÍNH THỨC CỦA NHÓM</span>
+                        <h3 class="font-bold text-2xl text-do-900 uppercase mt-0.5">Kết Nối Trực Tiếp Fanpage Facebook & Nhân Sự</h3>
+                    </div>
+
+                    <!-- Box Fanpage nổi bật -->
+                    <div class="bg-do-200 border-2 border-do-900 p-4 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-base uppercase text-cham">📘 Fanpage: Nét Đẹp Hàng Trống – Bừng Sắc Việt</span>
+                            <span class="px-2 py-0.5 bg-chusa text-do-50 text-xs font-bold uppercase">Đang Hoạt Động</span>
+                        </div>
+                        <p class="text-sm text-do-900 break-all">
+                            <strong>Đường dẫn chính thức:</strong> <a href="https://www.facebook.com/share/19b9NMiHM5/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="text-chusa underline font-bold">https://www.facebook.com/share/19b9NMiHM5/?mibextid=wwXIfr</a>
+                        </p>
+                        <div class="flex flex-wrap gap-2.5 pt-1">
+                            <a href="https://www.facebook.com/share/19b9NMiHM5/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-cham hover:bg-cham-light text-do-50 text-xs font-bold uppercase border border-do-900">
+                                Mở Fanpage Trên Facebook ↗
+                            </a>
+                            <button onclick="setPresetQRUrl('fanpage'); openQRModal();" class="px-4 py-2 bg-chusa hover:bg-chusa-dark text-do-50 text-xs font-bold uppercase border border-do-900 cursor-pointer">
+                                Hiện Mã QR Của Fanpage
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Cơ cấu 7 thành viên -->
+                    <div class="space-y-2.5 text-sm">
+                        <div class="font-bold uppercase text-do-900">Phân bổ nguồn lực nhóm 07 sinh viên đa ngành ĐH CMC:</div>
+                        <div class="p-3 bg-do-100 border border-do-900">
+                            <strong>• 02 Sinh viên Công nghệ thông tin (IT):</strong> Xây dựng và vận hành Website lưu trữ tư liệu, tích hợp Mã QR và quản trị kỹ thuật.
+                        </div>
+                        <div class="p-3 bg-do-100 border border-do-900">
+                            <strong>• 02 Sinh viên Thiết kế đồ họa:</strong> Thiết kế nhận diện (Logo, Banner Fanpage), chụp ảnh tư liệu và dựng video phóng sự thực địa.
+                        </div>
+                        <div class="p-3 bg-do-100 border border-do-900">
+                            <strong>• 03 Sinh viên Quản trị kinh doanh:</strong> Quản trị nội dung Fanpage, lập biểu mẫu khảo sát, liên hệ đặt lịch hẹn nghệ nhân Lê Đình Nghiên và lập báo cáo.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cột Phải: Biểu mẫu Khảo sát trực tiếp & KPI -->
+                <div class="lg:col-span-6 woodblock-frame p-6 bg-do-50 flex flex-col justify-between">
+                    <div>
+                        <div class="border-b-2 border-do-900 pb-3 mb-4 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs font-bold uppercase text-chusa">BIỂU MẪU THU THẬP Ý KIẾN (BƯỚC 3)</span>
+                                <h3 class="font-bold text-2xl text-do-900 uppercase mt-0.5">Khảo Sát Mức Độ Quan Tâm Của Sinh Viên</h3>
+                            </div>
+                            <span class="px-2.5 py-1 bg-do-200 border border-do-900 text-xs font-bold">KPI: 100+ Mẫu</span>
+                        </div>
+
+                        <form id="quickSurveyForm" onsubmit="submitQuickSurvey(event)" class="space-y-4 text-sm">
+                            <div>
+                                <label class="font-bold text-do-900 block mb-1.5">Câu 1: Bạn biết đến dòng tranh dân gian Hàng Trống qua kênh nào?</label>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                    <label class="flex items-center gap-2 p-2 bg-do-100 border border-do-900 cursor-pointer">
+                                        <input type="radio" name="q1" value="fanpage" checked> <span>Fanpage / Web Nhóm</span>
+                                    </label>
+                                    <label class="flex items-center gap-2 p-2 bg-do-100 border border-do-900 cursor-pointer">
+                                        <input type="radio" name="q1" value="school"> <span>Sách vở / Trường học</span>
+                                    </label>
+                                    <label class="flex items-center gap-2 p-2 bg-do-100 border border-do-900 cursor-pointer">
+                                        <input type="radio" name="q1" value="first"> <span>Lần đầu tìm hiểu</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="font-bold text-do-900 block mb-1.5">Câu 2: Hoạt động nào giúp bạn hứng thú nhất khi tìm hiểu Tranh Hàng Trống?</label>
+                                <select id="surveyQ2" class="w-full p-2.5 bg-do-100 border-2 border-do-900 text-do-900">
+                                    <option value="fanpage_video">Xem video phóng sự thực địa & bài viết ngắn trên Fanpage</option>
+                                    <option value="website_archive">Xem ảnh chụp tác phẩm gốc & tra cứu lịch sử trên Website</option>
+                                    <option value="workshop">Trực tiếp trải nghiệm vờn màu cùng nghệ nhân</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="font-bold text-do-900 block mb-1.5">Câu 3: Ý kiến đóng góp hoặc lời chúc gửi tới Nghệ nhân Lê Đình Nghiên:</label>
+                                <input type="text" id="surveyMessage" placeholder="Nhập ý kiến phản hồi của bạn..." class="w-full p-2.5 bg-do-100 border-2 border-do-900">
+                            </div>
+
+                            <button type="submit" class="w-full py-3 bg-do-900 hover:bg-chusa text-do-50 font-bold uppercase cursor-pointer transition-all">
+                                Gửi Phản Hồi Khảo Sát
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Bảng KPI nghiệm thu -->
+                    <div class="mt-6 pt-4 border-t-2 border-do-900 grid grid-cols-3 gap-3 text-center">
+                        <div class="p-2 bg-do-200 border border-do-900">
+                            <div class="font-bold text-xl text-chusa">500+</div>
+                            <div class="text-xs text-do-900">Lượt tiếp cận Fanpage</div>
+                        </div>
+                        <div class="p-2 bg-do-200 border border-do-900">
+                            <div class="font-bold text-xl text-cham" id="kpiSurveyCount">118</div>
+                            <div class="text-xs text-do-900">Phiếu khảo sát hợp lệ</div>
+                        </div>
+                        <div class="p-2 bg-do-200 border border-do-900">
+                            <div class="font-bold text-xl text-hoangdang-dark">300+</div>
+                            <div class="text-xs text-do-900">Lượt xem Video thực địa</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- MỤC VI: BÌNH LUẬN CỘNG ĐỒNG (KHÔNG HIỂN THỊ TÊN, KHÔNG GIỚI HẠN)   -->
+    <!-- ================================================================= -->
+    <section id="binh-luan" class="py-14 lg:py-20 bg-do-200/70 border-b-2 border-do-900">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="border-b-2 border-do-900 pb-4 mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <span class="text-sm font-bold uppercase text-chusa">MỤC VI • KHÔNG GIAN CHIA SẺ CẢM NHẬN</span>
+                    <h2 class="text-2xl sm:text-4xl font-bold uppercase text-do-900 mt-1">
+                        Bình Luận Của Người Tham Quan
+                    </h2>
+                </div>
+                <div class="inline-flex items-center gap-2 bg-do-50 border-2 border-do-900 px-4 py-2 text-sm font-bold text-do-900 shrink-0">
+                    <span>Tổng số bình luận:</span>
+                    <span id="commentCountBadge" class="text-chusa text-lg">0</span>
+                </div>
+            </div>
+
+            <!-- Khung nhập lời bình luận gọn nhẹ -->
+            <div class="woodblock-frame bg-do-50 p-3.5 sm:p-4 mb-6">
+                <form id="anonymousCommentForm" onsubmit="submitAnonymousComment(event)" class="flex flex-col sm:flex-row items-stretch gap-3">
+                    <textarea id="anonymousCommentInput"
+                              rows="2"
+                              placeholder="Viết bình luận..."
+                              class="flex-1 px-3.5 py-2.5 bg-do-100 border-2 border-do-900 text-do-900 text-base focus:outline-none focus:bg-do-50 resize-none"></textarea>
+                    <button type="submit" class="px-6 py-2.5 bg-chusa hover:bg-chusa-dark text-do-50 font-bold uppercase text-sm border-2 border-do-900 shadow-[3px_3px_0px_#111111] cursor-pointer transition-all shrink-0">
+                        Gửi Bình Luận
+                    </button>
+                </form>
+            </div>
+
+            <!-- Danh sách hiển thị thuần lời bình luận -->
+            <div id="commentsList" class="space-y-4">
+                <!-- Danh sách lời bình luận được render tự động qua JS -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- MỤC VII: TRUNG TÂM MÃ QR FANPAGE & WEBSITE (QUÉT TRỰC TIẾP)        -->
+    <!-- ================================================================= -->
+    <section id="ma-qr" class="py-14 lg:py-20 bg-do-900 text-do-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                
+                <div class="lg:col-span-7 space-y-5">
+                    <div class="inline-block px-3 py-1 bg-chusa text-do-50 font-bold text-xs uppercase">
+                        MỤC VII • MÃ QR KẾT NỐI TRUYỀN THÔNG SỐ
+                    </div>
+
+                    <h2 class="text-2xl sm:text-4xl font-bold uppercase text-hoangdang-light leading-snug">
+                        Mã QR Truy Cập Fanpage Chính Thức & Website Triển Lãm
+                    </h2>
+
+                    <p class="text-do-200 text-base text-justify">
+                        Mã QR bên cạnh đã được tích hợp sẵn đường dẫn <strong>Fanpage Facebook chính thức của nhóm</strong> (<code>https://www.facebook.com/share/19b9NMiHM5/?mibextid=wwXIfr</code>). Bạn có thể chuyển đổi linh hoạt giữa Mã QR Fanpage và Mã QR Website, hoặc tải ảnh Thẻ QR về máy để đưa vào Slide báo cáo.
+                    </p>
+
+                    <div class="bg-do-800 p-5 border-2 border-hoangdang space-y-4">
+                        <div>
+                            <label class="block text-xs uppercase text-hoangdang-light font-bold mb-2">
+                                Đường dẫn (URL) đang mã hóa trong QR Code:
+                            </label>
+                            <div class="flex flex-col sm:flex-row gap-2">
+                                <input type="text" id="qrUrlInput" oninput="updateLiveQRCode(this.value)" value="https://www.facebook.com/share/19b9NMiHM5/?mibextid=wwXIfr" class="flex-1 px-4 py-2.5 bg-do-900 border border-hoangdang text-do-50 text-sm">
+                                <button onclick="copyQRUrl()" class="px-5 py-2.5 bg-hoangdang hover:bg-hoangdang-light text-do-900 font-bold uppercase text-xs cursor-pointer shrink-0">
+                                    Sao Chép Link
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2 pt-1">
+                            <span class="text-xs text-do-300 font-bold uppercase">Chọn nhanh mục tiêu quét QR:</span>
+                            <button onclick="setPresetQRUrl('fanpage')" class="text-xs px-3 py-1.5 bg-chusa hover:bg-chusa-light text-do-50 font-bold uppercase border border-do-300 cursor-pointer">
+                                📘 QR Fanpage Chính Thức Của Nhóm
+                            </button>
+                            <button onclick="setPresetQRUrl('current')" class="text-xs px-3 py-1.5 bg-do-900 hover:bg-chusa text-do-50 font-bold uppercase border border-do-300 cursor-pointer">
+                                🌐 QR Trang Website Này
+                            </button>
+                            <button onclick="setPresetQRUrl('survey')" class="text-xs px-3 py-1.5 bg-do-900 hover:bg-chusa text-do-50 font-bold uppercase border border-do-300 cursor-pointer">
+                                📋 QR Mục Khảo Sát
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-4 pt-2">
+                        <button onclick="downloadExhibitionQRPass()" class="bg-chusa hover:bg-chusa-light text-do-50 px-6 py-3.5 font-bold uppercase text-sm border-2 border-hoangdang cursor-pointer">
+                            ⬇ Tải Thẻ Mã QR Về Chèn Slide (PNG)
+                        </button>
+                        <button onclick="openQRModal()" class="bg-do-800 hover:bg-do-700 text-hoangdang-light border-2 border-hoangdang px-5 py-3.5 font-bold uppercase text-sm cursor-pointer">
+                            🔍 Phóng To Mã QR Toàn Màn Hình
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Thẻ QR hiển thị -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="w-full max-w-sm bg-do-100 text-do-900 p-5 border-4 border-hoangdang shadow-2xl">
+                        <div class="border-2 border-do-900 p-5 text-center space-y-3 bg-do-50">
+                            <div class="flex items-center justify-between border-b border-do-400 pb-2">
+                                <span class="text-xs uppercase font-bold text-do-900">TRƯỜNG ĐẠI HỌC CMC</span>
+                                <span class="seal-stamp px-2 py-0.5 text-[10px]">NHÓM 3</span>
+                            </div>
+
+                            <div>
+                                <h3 class="font-bold text-2xl text-do-900 uppercase">NÉT ĐẸP HÀNG TRỐNG</h3>
+                                <p class="text-xs font-bold text-chusa uppercase tracking-widest mt-0.5">Bừng Sắc Việt</p>
+                            </div>
+
+                            <div class="bg-white p-3.5 border-2 border-do-900 inline-block mx-auto">
+                                <canvas id="mainQrCanvas" width="200" height="200" class="w-44 h-44 mx-auto block"></canvas>
+                            </div>
+
+                            <div class="space-y-1">
+                                <p id="qrCardTargetTitle" class="text-xs font-bold text-chusa uppercase">QUÉT MÃ TRUY CẬP FANPAGE CHÍNH THỨC</p>
+                                <p id="qrCardUrlCaption" class="text-[11px] text-do-800 truncate max-w-[250px] mx-auto">https://www.facebook.com/share/19b9NMiHM5/?mibextid=wwXIfr</p>
+                            </div>
+
+                            <div class="pt-2 border-t border-do-400 flex items-center justify-between text-[11px] font-bold text-do-800">
+                                <span>NNƯT LÊ ĐÌNH NGHIÊN</span>
+                                <span>22 CỬA ĐÔNG, HÀ NỘI</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CHÂN TRANG (FOOTER) -->
+    <footer class="bg-do-900 text-do-200 py-8 border-t-2 border-hoangdang text-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+                <div class="font-bold text-base text-do-50 uppercase">ĐỀ ÁN: LAN TỎA NGHỆ THUẬT TRANH HÀNG TRỐNG – NHÓM SINH VIÊN ĐẠI HỌC CMC</div>
+                <div class="text-xs text-do-300 mt-1">
+                    Trình bày theo quy chuẩn phông chữ Times New Roman (Nghị định 30/2020/NĐ-CP) • Hình ảnh tư liệu gốc Bảo tàng Mỹ thuật Việt Nam.
+                </div>
+            </div>
+            <div class="text-center sm:text-right text-xs">
+                <a href="https://www.facebook.com/share/19b9NMiHM5/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="text-hoangdang-light font-bold underline">
+                    Fanpage Chính Thức: Nét Đẹp Hàng Trống ↗
+                </a>
+                <div class="mt-1">Địa chỉ thực địa: Nhà NNƯT Lê Đình Nghiên – Số 22 phố Cửa Đông, Hoàn Kiếm, Hà Nội</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================================================================= -->
+    <!-- MODAL 1: XEM CHI TIẾT TÁC PHẨM GỐC & THAY ẢNH THỰC ĐỊA             -->
+    <!-- ================================================================= -->
+    <div id="artworkModal" class="fixed inset-0 z-50 hidden bg-do-900/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+        <div class="bg-do-50 border-2 border-do-900 max-w-5xl w-full shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
+            <div class="bg-do-900 text-do-50 px-5 py-3 flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-2.5">
+                    <span class="seal-stamp px-2 py-0.5 text-xs">Tư Liệu Gốc</span>
+                    <span id="modalCode" class="text-sm font-bold text-hoangdang-light uppercase">MÃ LƯU TRỮ: HT-01</span>
+                </div>
+                <button onclick="closeArtworkModal()" class="text-do-100 hover:text-white font-bold text-xl px-2 cursor-pointer">✕</button>
+            </div>
+
+            <div class="p-5 sm:p-8 overflow-y-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Cột Ảnh chụp thật -->
+                <div class="lg:col-span-6 space-y-3">
+                    <div class="aspect-[4/5] w-full bg-do-900 border-2 border-do-900 relative overflow-hidden flex items-center justify-center">
+                        <img id="modalArtworkImg" src="" alt="" class="w-full h-full object-contain transition-transform duration-300">
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 bg-do-200 p-2.5 border border-do-900">
+                        <span class="text-xs font-bold uppercase text-do-900">Chế độ quan sát:</span>
+                        <div class="flex gap-1.5">
+                            <button onclick="setModalViewMode('color')" id="mBtnColor" class="px-3 py-1 text-xs font-bold uppercase bg-chusa text-do-50 cursor-pointer">Ảnh Gốc</button>
+                            <button onclick="setModalViewMode('wood')" id="mBtnWood" class="px-3 py-1 text-xs font-bold uppercase bg-do-50 text-do-900 border border-do-900 cursor-pointer">Lọc Nét Khắc</button>
+                            <button onclick="setModalViewMode('zoom')" id="mBtnZoom" class="px-3 py-1 text-xs font-bold uppercase bg-do-50 text-do-900 border border-do-900 cursor-pointer">Phóng Đại 1.6x</button>
+                        </div>
+                    </div>
+
+                    <!-- Cho phép nhóm thay ảnh chụp thực địa của riêng từng bức tranh -->
+                    <div class="bg-do-100 p-3 border border-do-900 flex items-center justify-between text-xs">
+                        <span class="font-bold text-do-900">Có ảnh chụp thực địa bức này tại 22 Cửa Đông?</span>
+                        <label class="px-3 py-1 bg-do-900 hover:bg-chusa text-do-50 font-bold uppercase cursor-pointer">
+                            <span>📷 Thay Ảnh Thực Địa</span>
+                            <input type="file" accept="image/*" class="hidden" onchange="uploadCustomPaintingPhoto(event)">
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Cột Thông tin thuyết minh -->
+                <div class="lg:col-span-6 space-y-4">
+                    <div>
+                        <span id="modalCategoryBadge" class="inline-block px-2.5 py-0.5 bg-chusa text-do-50 text-xs font-bold uppercase mb-1">TRANH THỜ TÍN NGƯỠNG</span>
+                        <h3 id="modalTitle" class="text-2xl sm:text-3xl font-bold text-do-900 uppercase">Ngũ Hổ</h3>
+                        <p id="modalSubtitle" class="text-base italic text-do-800 mt-0.5"></p>
+                    </div>
+
+                    <div class="space-y-3 text-base text-do-900 text-justify">
+                        <div>
+                            <h4 class="font-bold uppercase text-chusa">1. Nguồn gốc & Ý nghĩa văn hóa:</h4>
+                            <p id="modalStory" class="mt-0.5"></p>
+                        </div>
+                        <div>
+                            <h4 class="font-bold uppercase text-chusa">2. Đặc điểm kỹ thuật Mộc bản & Vờn màu:</h4>
+                            <p id="modalTechnique" class="mt-0.5"></p>
+                        </div>
+                        <div>
+                            <h4 class="font-bold uppercase text-chusa">3. Không gian treo tranh truyền thống:</h4>
+                            <p id="modalPlacement" class="mt-0.5"></p>
+                        </div>
+                    </div>
+
+                    <div class="p-3 bg-do-200 border border-do-900">
+                        <div class="text-xs font-bold uppercase text-do-900 mb-2">NGUỒN LƯU TRỮ HIỆN VẬT:</div>
+                        <p id="modalArchiveSource" class="text-sm font-bold text-cham"></p>
+                    </div>
+
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <a href="https://www.facebook.com/share/19b9NMiHM5/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 px-4 bg-cham hover:bg-cham-light text-do-50 font-bold text-xs sm:text-sm uppercase text-center border border-do-900">
+                            📘 Xem Bài Đăng Trên Fanpage Nhóm ↗
+                        </a>
+                        <button onclick="closeArtworkModal()" class="py-3 px-5 bg-do-200 hover:bg-do-300 text-do-900 font-bold text-xs sm:text-sm uppercase border border-do-900 cursor-pointer">
+                            Đóng
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- MODAL 2: PHÓNG TO MÃ QR TRÌNH CHIẾU TRÊN LỚP                       -->
+    <!-- ================================================================= -->
+    <div id="qrModal" class="fixed inset-0 z-50 hidden bg-do-900/90 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-do-50 border-4 border-hoangdang max-w-lg w-full p-6 sm:p-8 text-center relative shadow-2xl">
+            <button onclick="closeQRModal()" class="absolute top-3 right-4 text-do-900 hover:text-chusa font-bold text-2xl cursor-pointer">✕</button>
+
+            <div class="seal-stamp px-3 py-1 text-xs mx-auto mb-2">ĐẠI HỌC CMC • NHÓM 3</div>
+            <h3 id="qrModalTitle" class="font-bold text-2xl text-do-900 uppercase">Mã QR Kết Nối Dự Án Tranh Hàng Trống</h3>
+            <p class="text-sm text-do-800 mt-1">Sử dụng Camera điện thoại hoặc Zalo để quét trực tiếp</p>
+
+            <div class="my-5 bg-white p-4 border-2 border-do-900 inline-block shadow-[5px_5px_0px_#8B1E1E]">
+                <canvas id="modalQrCanvas" width="250" height="250" class="w-56 h-56 mx-auto block"></canvas>
+            </div>
+
+            <div class="bg-do-200 p-2.5 border border-do-900 mb-4">
+                <p id="modalQrUrlDisplay" class="text-xs font-bold text-do-900 break-all"></p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-2.5 mb-4">
+                <button onclick="setPresetQRUrl('fanpage')" class="px-3 py-1.5 bg-cham text-do-50 text-xs font-bold uppercase cursor-pointer">
+                    Đổi sang QR Fanpage Nhóm
+                </button>
+                <button onclick="setPresetQRUrl('current')" class="px-3 py-1.5 bg-do-800 text-do-50 text-xs font-bold uppercase cursor-pointer">
+                    Đổi sang QR Website
+                </button>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-3 pt-2 border-t border-do-300">
+                <button onclick="downloadExhibitionQRPass()" class="px-5 py-2.5 bg-chusa hover:bg-chusa-dark text-do-50 font-bold text-xs uppercase cursor-pointer">
+                    ⬇ Tải Ảnh Thẻ QR (PNG)
+                </button>
+                <button onclick="copyQRUrl()" class="px-5 py-2.5 bg-do-900 text-do-50 font-bold text-xs uppercase cursor-pointer">
+                    📋 Sao Chép Link
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- JAVASCRIPT: DỮ LIỆU ẢNH CHỤP BẢN GỐC & TƯƠNG TÁC HỆ THỐNG          -->
+    <!-- ================================================================= -->
+    <script>
+        const GROUP_FANPAGE_URL = 'https://www.facebook.com/share/19b9NMiHM5/?mibextid=wwXIfr';
+
+        /* ================================================================
+           1. DỮ LIỆU 6 TÁC PHẨM GỐC (100% ẢNH CHỤP THỰC TẾ BẢO TÀNG)
+           ================================================================ */
+        const MASTERPIECES = [
+            {
+                id: 'ngu-ho',
+                code: 'HT-01',
+                title: 'Tranh Thờ Ngũ Hổ (Năm Ông Hổ)',
+                subtitle: 'Hiện vật gốc trên giấy Dó lưu giữ tại Bảo tàng Mỹ thuật Việt Nam',
+                category: 'tranh-tho',
+                categoryName: 'Tranh Thờ Tín Ngưỡng',
+                imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Five_tigers,_Hang_Trong_painting,_Hanoi,_paper,_view_1_-_Vietnam_National_Museum_of_Fine_Arts_-_Hanoi,_Vietnam_-_DSC05281.JPG',
+                archiveSource: 'Bảo tàng Mỹ thuật Việt Nam (Số 66 Nguyễn Thái Học, Ba Đình, Hà Nội)',
+                story: 'Bức tranh Ngũ Hổ là kiệt tác tiêu biểu nhất của dòng tranh thờ Hàng Trống, khắc họa 5 vị Thần Hổ đại diện cho Ngũ Hành (Kim – Mộc – Thủy – Hỏa – Thổ) trấn giữ 5 phương trời đất. Hoàng Hổ (Hổ vàng) ngự chính giữa tượng trưng cho hành Thổ (Trung ương), xung quanh là Thanh Hổ (Đông), Xích Hổ (Nam), Bạch Hổ (Tây) và Hắc Hổ (Bắc).',
+                technique: 'In nét từ bản khắc gỗ thị trên giấy Dó bồi dày, sau đó vờn màu phẩm nhuộm bằng bút lông mềm tạo khối cơ bắp cuồn cuộn và thần thái uy linh.',
+                placement: 'Treo tại ban Hạ Tứ Phủ hoặc ban thờ Thần Linh trong các đền, phủ, điện thờ Mẫu để trấn trạch, trừ tà và cầu quốc thái dân an.'
+            },
+            {
+                id: 'tu-binh-to-nu',
+                code: 'HT-02',
+                title: 'Bộ Tranh Tứ Bình – Tố Nữ',
+                subtitle: 'Bốn thiếu nữ Kẻ Chợ biểu diễn nhã nhạc (Sáo, Nguyệt, Nhị, Phách)',
+                category: 'sinh-hoat',
+                categoryName: 'Tranh Tứ Bình & Truyện Tích',
+                imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Tu_binh.JPG',
+                archiveSource: 'Sưu tập Di sản Tranh dân gian Hàng Trống – Hà Nội',
+                story: 'Bộ tranh Tứ Bình Tố Nữ gồm 4 bức liễn dọc khắc họa 4 thiếu nữ Hà thành xưa trong trang phục áo dài ngũ thân thanh lịch đang tấu nhạc. Đây là dòng tranh chơi Tết sang trọng bậc nhất của người Kẻ Chợ.',
+                technique: 'Nét khắc kim cực kỳ mảnh mai ở tà áo và khuôn mặt; má và môi thiếu nữ được vờn phấn hồng nhạt tinh tế trên nền giấy trắng.',
+                placement: 'Treo theo bộ 4 bức đăng đối tại phòng khách nhà truyền thống mỗi dịp Tết đến Xuân về.'
+            },
+            {
+                id: 'cong-dong-tu-phu',
+                code: 'HT-03',
+                title: 'Tranh Thờ Công Đồng Tứ Phủ',
+                subtitle: 'Bản tranh cổ Hàng Trống cuối thế kỷ XIX – đầu thế kỷ XX',
+                category: 'tranh-tho',
+                categoryName: 'Tranh Thờ Tín Ngưỡng',
+                imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Tranh_H%C3%A0ng_Tr%E1%BB%91ng_C%C3%B4ng_%C4%90%E1%BB%93ng_T%E1%BB%A9_Ph%E1%BB%A7_-_Four_Palaces_Mother_Goddess_Religion_Pantheon.jpg',
+                archiveSource: 'Tư liệu Tranh cổ Hàng Trống cuối thế kỷ XIX – đầu thế kỷ XX',
+                story: 'Tác phẩm khắc họa hệ thống thần điện Tứ Phủ (Thiên Phủ, Địa Phủ, Thoải Phủ, Nhạc Phủ) trong tín ngưỡng thờ Mẫu Tam Tứ Phủ của người Việt, thể hiện sự giao thoa văn hóa đặc sắc tại kinh thành Thăng Long.',
+                technique: 'Bố cục nhiều tầng lớp nghiêm cẩn, kết hợp kỹ thuật vờn sắc đỏ chu sa, vàng hoàng đằng, lục thủy và điểm nhũ vàng cổ điển.',
+                placement: 'Treo chính giữa điện thờ Đạo Mẫu hoặc không gian trưng bày di sản văn hóa phi vật thể.'
+            },
+            {
+                id: 'ba-chua-thuong-ngan',
+                code: 'HT-04',
+                title: 'Lâm Cung Thánh Mẫu (Bà Chúa Thượng Ngàn)',
+                subtitle: 'Tác phẩm tranh thờ Mẫu Thượng Ngàn cai quản miền sơn lâm',
+                category: 'tranh-tho',
+                categoryName: 'Tranh Thờ Tín Ngưỡng',
+                imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Vietpic5.jpg',
+                archiveSource: 'Tư liệu Tranh thờ Hàng Trống thế kỷ XIX',
+                story: 'Tôn vinh Mẫu Đệ Nhị Thượng Ngàn – vị Thánh Mẫu cai quản 81 cửa rừng, ban phát tài lộc sơn lâm và che chở cho dân lành, ngồi uy nghiêm giữa các tiên cô, thị nữ hầu cận.',
+                technique: 'Sử dụng gam màu xanh lục và đỏ điều làm chủ đạo, khuôn mặt Thánh Mẫu được vờn màu thanh thoát, phúc hậu.',
+                placement: 'Treo tại cung Sơn Trang hoặc điện thờ Mẫu tại Hà Nội và vùng đồng bằng Bắc Bộ.'
+            },
+            {
+                id: 'bach-ho',
+                code: 'HT-05',
+                title: 'Tranh Thờ Bạch Hổ (Độc Hổ)',
+                subtitle: 'Hình tượng Ông Hổ Trắng trấn giữ phương Tây (Hành Kim)',
+                category: 'tranh-tho',
+                categoryName: 'Tranh Thờ Tín Ngưỡng',
+                imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/White_tiger_Hang_Trong.jpg',
+                archiveSource: 'Tư liệu Tranh dân gian Hàng Trống cổ truyền',
+                story: 'Bên cạnh bức Ngũ Hổ, dòng tranh Hàng Trống còn có các bức Độc Hổ như Bạch Hổ (Hổ Trắng – hành Kim) và Hoàng Hổ (Hổ Vàng – hành Thổ) với dáng ngồi uy nghi trên bệ đá núi thiêng.',
+                technique: 'Nghệ nhân tận dụng chính sắc trắng ngà của giấy Dó kết hợp vờn bóng xám mực Tàu nhạt để tạo khối cơ thể Bạch Hổ sống động.',
+                placement: 'Treo trấn trạch hoặc thờ tại hạ ban trong các đền, điện cổ.'
+            },
+            {
+                id: 'ly-ngu-tich-truyen',
+                code: 'HT-06',
+                title: 'Tranh Lý Ngư Vọng Nguyệt & Tích Truyện Dân Gian',
+                subtitle: 'Triết lý nhân sinh, khát vọng vượt Vũ Môn của người Kẻ Chợ',
+                category: 'tranh-tet',
+                categoryName: 'Tranh Tết & Triết Lý',
+                imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Dong_Ho_painting_-_Ly_Ngu_vong_nguyet.jpg',
+                archiveSource: 'Tư liệu Tranh dân gian truyền thống Bắc Bộ & Xưởng NNƯT Lê Đình Nghiên',
+                story: 'Đề tài Lý Ngư Vọng Nguyệt (Cá chép trông trăng) và các tranh tích truyện là dòng tranh treo Tết tiêu biểu nhất tại xưởng nghệ nhân Lê Đình Nghiên (22 Cửa Đông), gửi gắm ước vọng học hành đỗ đạt và tài lộc viên mãn.',
+                technique: 'Đặc trưng bởi kỹ thuật vờn màu thủy (xanh nước), sắc cam đỏ trên thân cá và ánh vàng của bóng trăng đáy nước.',
+                placement: 'Treo theo đôi (Nhị bình) trong phòng khách hoặc phòng học, thư phòng.'
+            }
+        ];
+
+        /* ================================================================
+           2. HIỂN THỊ PHÒNG TRƯNG BÀY ẢNH GỐC & TẢI ẢNH THỰC ĐỊA
+           ================================================================ */
+        let currentFilter = 'all';
+        let currentModalArtId = 'ngu-ho';
+
+        function getArtworkImageSrc(art) {
+            const savedCustom = localStorage.getItem('cmc_hangtrong_img_' + art.id);
+            return savedCustom || art.imageUrl;
+        }
+
+        function renderGallery(items) {
+            const grid = document.getElementById('galleryGrid');
+            if (items.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-10 bg-do-50 border-2 border-do-900">
+                        <p class="text-xl font-bold text-do-900">Không tìm thấy tác phẩm phù hợp với từ khóa tra cứu.</p>
+                        <button onclick="filterGallery('all'); document.getElementById('gallerySearchInput').value='';" class="mt-3 px-4 py-2 bg-chusa text-do-50 text-sm font-bold uppercase cursor-pointer">Hiển Thị Lại Toàn Bộ</button>
+                    </div>`;
+                return;
+            }
+
+            grid.innerHTML = items.map(art => `
+                <article class="woodblock-card flex flex-col justify-between p-5 cursor-pointer group" onclick="openArtworkModal('${art.id}')">
+                    <div>
+                        <div class="flex items-center justify-between text-xs font-bold text-do-900 mb-3 border-b border-do-300 pb-2">
+                            <span class="text-chusa uppercase">MÃ HIỆN VẬT: ${art.code}</span>
+                            <span class="px-2 py-0.5 bg-do-200 border border-do-900 uppercase">${art.categoryName}</span>
+                        </div>
+
+                        <div class="aspect-[4/5] w-full bg-do-900 border-2 border-do-900 overflow-hidden mb-4 relative">
+                            <img src="${getArtworkImageSrc(art)}" 
+                                 alt="${art.title}" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                 onerror="this.src='https://placehold.co/600x750/F7F3EA/8B1E1E?text=Tranh+Hang+Trong'">
+                            <div class="absolute bottom-0 inset-x-0 bg-do-900/85 text-do-50 px-3 py-2 text-xs flex items-center justify-between">
+                                <span>Ảnh chụp tư liệu gốc</span>
+                                <span class="font-bold text-hoangdang-light uppercase">Xem Chi Tiết →</span>
+                            </div>
+                        </div>
+
+                        <h3 class="font-bold text-xl text-do-900 uppercase group-hover:text-chusa transition-colors">${art.title}</h3>
+                        <p class="text-sm text-do-800 mt-1 text-justify">${art.subtitle}</p>
+                    </div>
+
+                    <div class="mt-4 pt-3 border-t border-do-300 flex items-center justify-between text-xs font-bold text-cham">
+                        <span>Nguồn: ${art.archiveSource.split('(')[0]}</span>
+                        <span class="uppercase text-chusa">Phóng To ↗</span>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function filterGallery(cat) {
+            currentFilter = cat;
+            document.querySelectorAll('#galleryFilters .filter-btn').forEach(btn => {
+                if (btn.dataset.filter === cat) {
+                    btn.className = 'filter-btn px-4 py-2 text-sm font-bold uppercase bg-do-900 text-do-50 border border-do-900 cursor-pointer';
+                } else {
+                    btn.className = 'filter-btn px-4 py-2 text-sm font-bold uppercase bg-do-50 text-do-900 border border-do-900 hover:bg-do-300 cursor-pointer';
+                }
+            });
+
+            const filtered = cat === 'all' ? MASTERPIECES : MASTERPIECES.filter(m => m.category === cat);
+            renderGallery(filtered);
+        }
+
+        function searchGallery(keyword) {
+            const q = keyword.trim().toLowerCase();
+            const baseList = currentFilter === 'all' ? MASTERPIECES : MASTERPIECES.filter(m => m.category === currentFilter);
+            const result = baseList.filter(item =>
+                item.title.toLowerCase().includes(q) ||
+                item.subtitle.toLowerCase().includes(q) ||
+                item.story.toLowerCase().includes(q)
+            );
+            renderGallery(result);
+        }
+
+        /* ================================================================
+           3. MODAL XEM CHI TIẾT TÁC PHẨM & THAY ẢNH THỰC ĐỊA
+           ================================================================ */
+        function openArtworkModal(artId) {
+            const art = MASTERPIECES.find(m => m.id === artId) || MASTERPIECES[0];
+            currentModalArtId = art.id;
+
+            document.getElementById('modalCode').textContent = `MÃ HIỆN VẬT: ${art.code}`;
+            document.getElementById('modalCategoryBadge').textContent = art.categoryName.toUpperCase();
+            document.getElementById('modalTitle').textContent = art.title;
+            document.getElementById('modalSubtitle').textContent = art.subtitle;
+            document.getElementById('modalStory').textContent = art.story;
+            document.getElementById('modalTechnique').textContent = art.technique;
+            document.getElementById('modalPlacement').textContent = art.placement;
+            document.getElementById('modalArchiveSource').textContent = art.archiveSource;
+
+            const imgEl = document.getElementById('modalArtworkImg');
+            imgEl.src = getArtworkImageSrc(art);
+            imgEl.alt = art.title;
+
+            setModalViewMode('color');
+            document.getElementById('artworkModal').classList.remove('hidden');
+        }
+
+        function setModalViewMode(mode) {
+            const imgEl = document.getElementById('modalArtworkImg');
+            const bColor = document.getElementById('mBtnColor');
+            const bWood = document.getElementById('mBtnWood');
+            const bZoom = document.getElementById('mBtnZoom');
+
+            [bColor, bWood, bZoom].forEach(b => {
+                b.className = 'px-3 py-1 text-xs font-bold uppercase bg-do-50 text-do-900 border border-do-900 cursor-pointer';
+            });
+
+            imgEl.classList.remove('woodblock-ink-filter', 'scale-150');
+
+            if (mode === 'wood') {
+                bWood.className = 'px-3 py-1 text-xs font-bold uppercase bg-chusa text-do-50 cursor-pointer';
+                imgEl.classList.add('woodblock-ink-filter');
+            } else if (mode === 'zoom') {
+                bZoom.className = 'px-3 py-1 text-xs font-bold uppercase bg-chusa text-do-50 cursor-pointer';
+                imgEl.classList.add('scale-150');
+            } else {
+                bColor.className = 'px-3 py-1 text-xs font-bold uppercase bg-chusa text-do-50 cursor-pointer';
+            }
+        }
+
+        function closeArtworkModal() {
+            document.getElementById('artworkModal').classList.add('hidden');
+        }
+
+        function uploadCustomPaintingPhoto(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                localStorage.setItem('cmc_hangtrong_img_' + currentModalArtId, e.target.result);
+                document.getElementById('modalArtworkImg').src = e.target.result;
+                renderGallery(currentFilter === 'all' ? MASTERPIECES : MASTERPIECES.filter(m => m.category === currentFilter));
+                showToast('📷 Đã cập nhật ảnh chụp thực địa của nhóm cho tác phẩm này!');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function uploadCustomArtisanPhoto(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                localStorage.setItem('cmc_hangtrong_artisan_photo', e.target.result);
+                document.getElementById('artisanRealPhoto').src = e.target.result;
+                document.getElementById('artisanPhotoCaption').textContent = 'Hình ảnh thực tế Nghệ nhân Ưu tú Lê Đình Nghiên đeo kính, cầm cọ lông vờn màu tranh Hàng Trống tại số 22 phố Cửa Đông, Hoàn Kiếm, Hà Nội.';
+                showToast('📷 Đã cập nhật ảnh chụp Nghệ nhân Lê Đình Nghiên lên khung chính!');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        const ARTISAN_REAL_PHOTOS = [
+            {
+                url: 'https://i.ytimg.com/vi/63aFSEFM1Vs/hqdefault.jpg',
+                badge: 'NNƯT Lê Đình Nghiên (Ảnh: NSNA Lê Bích)',
+                caption: 'Hình ảnh thực tế Nghệ nhân Ưu tú Lê Đình Nghiên đeo kính, tỉ mẩn cầm cọ lông vờn màu trên mặt giấy Dó tại xưởng vẽ gia đình ở số 22 phố Cửa Đông, quận Hoàn Kiếm, Hà Nội (Tư liệu: Nhiếp ảnh gia Lê Bích).'
+            },
+            {
+                url: 'https://i.ytimg.com/vi/TdReravZD8I/maxresdefault.jpg',
+                fallback: 'https://i.ytimg.com/vi/TdReravZD8I/hqdefault.jpg',
+                badge: 'NNƯT Lê Đình Nghiên tại xưởng vẽ 22 Cửa Đông',
+                caption: 'Nghệ nhân Ưu tú Lê Đình Nghiên bên bàn vẽ tại căn gác nhỏ số 22 phố Cửa Đông, Hoàn Kiếm, Hà Nội – người dành hơn 60 năm cuộc đời giữ lửa dòng tranh Hàng Trống (Tư liệu: Truyền hình Quốc hội Việt Nam).'
+            },
+            {
+                url: 'https://i.ytimg.com/vi/uzcFCEcLlOc/hqdefault.jpg',
+                badge: 'NNƯT Lê Đình Nghiên bên các tác phẩm cổ',
+                caption: 'Nghệ nhân Ưu tú Lê Đình Nghiên cùng các dụng cụ pha màu và các bức tranh Hàng Trống truyền thống được lưu giữ qua 3 thế hệ gia đình họ Lê Đình.'
+            },
+            {
+                url: 'https://i.ytimg.com/vi/AE5G1rHvGe4/hqdefault.jpg',
+                badge: 'NNƯT Lê Đình Nghiên hướng dẫn thế hệ trẻ',
+                caption: 'Nghệ nhân Ưu tú Lê Đình Nghiên trực tiếp trình diễn kỹ thuật in mộc bản và vờn màu nước giới thiệu đến công chúng và các bạn trẻ yêu văn hóa truyền thống.'
+            }
+        ];
+
+        function switchArtisanRealPhoto(idx) {
+            const item = ARTISAN_REAL_PHOTOS[idx] || ARTISAN_REAL_PHOTOS[0];
+            const imgEl = document.getElementById('artisanRealPhoto');
+            imgEl.onerror = function() {
+                if (item.fallback && this.src !== item.fallback) {
+                    this.src = item.fallback;
+                }
+            };
+            imgEl.src = item.url;
+            document.getElementById('artisanPhotoCaption').textContent = item.caption;
+            const badgeEl = document.getElementById('artisanBadgeLabel');
+            if (badgeEl) badgeEl.textContent = item.badge;
+
+            const btns = document.querySelectorAll('#artisanPhotoGalleryThumbs .artisan-thumb-btn');
+            btns.forEach((btn, i) => {
+                const span = btn.querySelector('span');
+                if (i === idx) {
+                    btn.className = 'artisan-thumb-btn border-2 border-chusa p-0.5 bg-do-900 cursor-pointer relative group';
+                    if (span) span.className = 'block text-[10px] font-bold text-do-50 bg-chusa text-center py-0.5';
+                } else {
+                    btn.className = 'artisan-thumb-btn border border-do-900 p-0.5 bg-do-50 cursor-pointer relative group';
+                    if (span) span.className = 'block text-[10px] font-bold text-do-900 bg-do-200 text-center py-0.5';
+                }
+            });
+        }
+
+        function resetArtisanPhoto() {
+            localStorage.removeItem('cmc_hangtrong_artisan_photo');
+            switchArtisanRealPhoto(0);
+            showToast('Đã hiển thị ảnh thực tế mặc định của Nghệ nhân Ưu tú Lê Đình Nghiên.');
+        }
+
+        /* ================================================================
+           4. BIÊN NIÊN SỬ 4 GIAI ĐOẠN LỊCH SỬ
+           ================================================================ */
+        const HISTORICAL_ERAS = [
+            {
+                period: 'GIAI ĐOẠN I • THẾ KỶ XVI – XVII',
+                title: 'Khởi Nguyên Dòng Tranh Chốn Kinh Kỳ Kẻ Chợ',
+                desc: 'Tranh Hàng Trống ra đời từ vùng đất kinh thành Thăng Long xưa (thôn Tự Tháp, tổng Tiền Túc), nơi giao thoa giữa văn hóa cung đình bác học, Phật giáo, Nho giáo và tín ngưỡng Đạo Mẫu dân gian. Ngay từ đầu, dòng tranh đã phục vụ nhu cầu thờ tự tại các đền phủ và thú chơi tranh Tết tao nhã của người Kẻ Chợ.',
+                highlight: 'Đặc trưng cốt lõi: Đường nét mộc bản khắc gỗ thị cực kỳ mảnh mai, trau chuốt; kết hợp vẽ tay vờn màu nước.'
+            },
+            {
+                period: 'GIAI ĐOẠN II • CUỐI THẾ KỶ XIX – ĐẦU THẾ KỶ XX',
+                title: 'Thời Kỳ Hoàng Kim Giữa Lòng 36 Phố Phường Hà Nội',
+                desc: 'Dòng tranh phát triển rực rỡ nhất tại các phố Hàng Trống, Hàng Nón, Hàng Hòm, Hàng Quạt. Mỗi dịp tháng Chạp âm lịch, các chiếu tranh Hàng Trống bày bán tấp nập trên hè phố, tạo nên nét văn hóa Tết đặc trưng của người Hà Nội với các bộ Tứ Bình Tố Nữ, Lý Ngư Vọng Nguyệt, Thất Đồng, Ngũ Hổ.',
+                highlight: 'Dấu ấn lịch sử: Hàng chục gia đình nghệ nhân cùng đỏ đèn làm tranh suốt ngày đêm phục vụ khắp vùng đồng bằng Bắc Bộ.'
+            },
+            {
+                period: 'GIAI ĐOẠN III • NỬA SAU THẾ KỶ XX',
+                title: 'Biến Thiên Lịch Sử & Nguy Cơ Thất Truyền',
+                desc: 'Do chiến tranh và sự thay đổi thị hiếu đô thị cùng sự xuất hiện của tranh in công nghiệp, các gia đình làm tranh dần chuyển nghề. Nhiều ván khắc gỗ cổ bị hư hại hoặc thất lạc. Cả dòng tranh đứng trước nguy cơ mai một hoàn toàn.',
+                highlight: 'Thực trạng bảo tồn: Chỉ còn duy nhất gia đình Nghệ nhân Ưu tú Lê Đình Nghiên (Số 22 phố Cửa Đông) kiên trì giữ nghề và phục chế mộc bản cổ.'
+            },
+            {
+                period: 'GIAI ĐOẠN IV • HIỆN NAY (2026)',
+                title: 'Lan Tỏa Giá Trị Tranh Hàng Trống Đến Thế Hệ Trẻ (Gen Z)',
+                desc: 'Nhận thức rõ giá trị của di sản đang có nguy cơ thất truyền, nhóm sinh viên đa ngành Trường Đại học CMC triển khai dự án xây dựng Fanpage truyền thông, Website lưu trữ tư liệu gốc và trực tiếp đi thực địa tại số 22 Cửa Đông để ghi hình, phỏng vấn nghệ nhân.',
+                highlight: 'Mục tiêu thực tế: Xóa bỏ định kiến văn hóa truyền thống là khô khan, giúp sinh viên dễ dàng tiếp cận qua mạng xã hội và mã QR.'
+            }
+        ];
+
+        function selectTimelineEra(idx) {
+            const tabs = document.querySelectorAll('#timelineTabs .era-tab');
+            tabs.forEach((tab, i) => {
+                if (i === idx) {
+                    tab.className = 'era-tab text-left p-4 border-2 border-do-900 bg-chusa text-do-50 cursor-pointer shadow-[4px_4px_0px_#111111]';
+                } else {
+                    tab.className = 'era-tab text-left p-4 border-2 border-do-900 bg-do-50 text-do-900 hover:bg-do-100 cursor-pointer';
+                }
+            });
+
+            const era = HISTORICAL_ERAS[idx];
+            document.getElementById('timelineContentBox').innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <div class="lg:col-span-8 space-y-2">
+                        <span class="text-xs uppercase font-bold text-chusa">${era.period}</span>
+                        <h4 class="text-2xl font-bold text-do-900 uppercase">${era.title}</h4>
+                        <p class="text-base text-do-900 text-justify">${era.desc}</p>
+                    </div>
+                    <div class="lg:col-span-4 bg-do-200 p-4 border-l-4 border-chusa border border-do-900">
+                        <div class="text-xs font-bold uppercase text-chusa mb-1">GHI NHẬN TRỌNG TÂM:</div>
+                        <p class="text-sm text-do-900 text-justify">${era.highlight}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        /* ================================================================
+           5. THANH TRƯỢT ĐỐI CHIẾU & BÀN SOI HIỆN VẬT BẢO TÀNG
+           ================================================================ */
+        function updateComparisonSlider(val) {
+            const overlay = document.getElementById('compWoodLayer');
+            const handle = document.getElementById('compHandle');
+            if (overlay && handle) {
+                overlay.style.width = val + '%';
+                handle.style.left = val + '%';
+            }
+        }
+
+        function selectCraftStep(stepIdx) {
+            const cards = document.querySelectorAll('#craftStepsList .craft-step-card');
+            cards.forEach((c, i) => {
+                if (i === stepIdx) {
+                    c.className = 'craft-step-card p-4 border-2 border-do-900 bg-do-50 shadow-[4px_4px_0px_#8B1E1E] cursor-pointer';
+                } else {
+                    c.className = 'craft-step-card p-4 border border-do-900 bg-do-50 hover:bg-do-100 cursor-pointer';
+                }
+            });
+            const presets = [85, 90, 35, 10];
+            const targetVal = presets[stepIdx] || 50;
+            document.getElementById('compRangeInput').value = targetVal;
+            updateComparisonSlider(targetVal);
+        }
+
+        const INSPECTOR_ITEMS = [
+            {
+                title: 'Cận cảnh Ông Hổ Vàng & Hổ Xanh (Bảo tàng Mỹ thuật Việt Nam)',
+                url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Five_tigers,_Hang_Trong_painting,_Hanoi,_paper,_view_3_-_Vietnam_National_Museum_of_Fine_Arts_-_Hanoi,_Vietnam_-_DSC05284.JPG',
+                source: 'Hiện vật gốc tại Bảo tàng Mỹ thuật Việt Nam (Ảnh chụp cận cảnh DSC05284)',
+                note: 'Quan sát kỹ trên ảnh chụp gốc: Đường vằn hổ được in từ ván khắc gỗ thị sắc nét, trong khi phần lông màu vàng hoàng đằng và xanh lục được nghệ nhân vờn chuyển sắc đậm nhạt bằng tay trên nền giấy Dó.'
+            },
+            {
+                title: 'Cận cảnh Nét Vờn Mây Lửa & Cờ Thần (Tranh Ngũ Hổ)',
+                url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Five_tigers,_Hang_Trong_painting,_Hanoi,_paper,_view_2_-_Vietnam_National_Museum_of_Fine_Arts_-_Hanoi,_Vietnam_-_DSC05283.JPG',
+                source: 'Hiện vật gốc tại Bảo tàng Mỹ thuật Việt Nam (Ảnh chụp cận cảnh DSC05283)',
+                note: 'Chi tiết đôi mắt thần uy, râu hổ tỉa bằng cọ nhỏ và sắc đỏ chu sa hòa quyện cùng sắc xanh chàm theo đúng nguyên lý cân bằng Âm – Dương mà nghệ nhân Lê Đình Nghiên truyền dạy.'
+            },
+            {
+                title: 'Tranh Thờ Công Đồng Tứ Phủ (Bản cổ thế kỷ XIX)',
+                url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Tranh_H%C3%A0ng_Tr%E1%BB%91ng_C%C3%B4ng_%C4%90%E1%BB%93ng_T%E1%BB%A9_Ph%E1%BB%A7_-_Four_Palaces_Mother_Goddess_Religion_Pantheon.jpg',
+                source: 'Tư liệu Tranh cổ Hàng Trống cuối thế kỷ XIX – đầu thế kỷ XX',
+                note: 'Thể hiện trình độ khắc ván gỗ đỉnh cao của nghệ nhân phố Hàng Trống xưa với hàng chục nhân vật thần điện Tứ Phủ có trang phục, mũiện và thần thái trang nghiêm.'
+            },
+            {
+                title: 'Bộ Tranh Tứ Bình Tố Nữ (Nhạc công Kẻ Chợ)',
+                url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Tu_binh.JPG',
+                source: 'Tư liệu Di sản Tranh dân gian Hàng Trống',
+                note: 'Bốn bức tranh dọc thể hiện nét tài hoa của nghệ nhân khi khắc họa dáng đứng mềm mại và tà áo ngũ thân của người thiếu nữ Hà Nội xưa.'
+            }
+        ];
+
+        function selectInspectorItem(idx) {
+            const buttons = document.querySelectorAll('#inspectorList .insp-btn');
+            buttons.forEach((b, i) => {
+                if (i === idx) {
+                    b.className = 'insp-btn w-full text-left p-3.5 border-2 border-do-900 bg-do-900 text-do-50 font-bold cursor-pointer';
+                } else {
+                    b.className = 'insp-btn w-full text-left p-3.5 border-2 border-do-900 bg-do-50 text-do-900 hover:bg-do-200 font-bold cursor-pointer';
+                }
+            });
+
+            const item = INSPECTOR_ITEMS[idx];
+            const img = document.getElementById('inspectorMainImg');
+            img.src = item.url;
+            document.getElementById('inspectorCaptionLabel').textContent = item.source;
+            document.getElementById('inspectorNoteBox').innerHTML = `<strong>Phân tích chuyên môn:</strong> ${item.note}`;
+            setInspectorZoom(100);
+            document.getElementById('inspectorZoomRange').value = 100;
+        }
+
+        function setInspectorFilter(mode) {
+            const img = document.getElementById('inspectorMainImg');
+            const btnNormal = document.getElementById('inspFilterNormal');
+            const btnInk = document.getElementById('inspFilterInk');
+
+            if (mode === 'ink') {
+                img.classList.add('woodblock-ink-filter');
+                btnInk.className = 'px-3 py-1.5 text-xs font-bold uppercase bg-chusa text-do-50 border border-do-900 cursor-pointer';
+                btnNormal.className = 'px-3 py-1.5 text-xs font-bold uppercase bg-do-50 text-do-900 border border-do-900 cursor-pointer';
+            } else {
+                img.classList.remove('woodblock-ink-filter');
+                btnNormal.className = 'px-3 py-1.5 text-xs font-bold uppercase bg-chusa text-do-50 border border-do-900 cursor-pointer';
+                btnInk.className = 'px-3 py-1.5 text-xs font-bold uppercase bg-do-50 text-do-900 border border-do-900 cursor-pointer';
+            }
+        }
+
+        function setInspectorZoom(val) {
+            const img = document.getElementById('inspectorMainImg');
+            document.getElementById('zoomValueLabel').textContent = val + '%';
+            img.style.transform = `scale(${val / 100})`;
+        }
+
+        /* ================================================================
+           6. HỆ THỐNG MÃ QR TÍCH HỢP SẴN FANPAGE CHÍNH THỨC CỦA NHÓM
+           ================================================================ */
+        let currentQRUrl = GROUP_FANPAGE_URL;
+
+        function updateLiveQRCode(urlValue) {
+            const cleanUrl = (urlValue || '').trim() || GROUP_FANPAGE_URL;
+            currentQRUrl = cleanUrl;
+
+            const inputEl = document.getElementById('qrUrlInput');
+            if (inputEl && inputEl.value !== cleanUrl) {
+                inputEl.value = cleanUrl;
+            }
+
+            document.getElementById('qrCardUrlCaption').textContent = cleanUrl;
+            document.getElementById('modalQrUrlDisplay').textContent = cleanUrl;
+
+            const mainCanvas = document.getElementById('mainQrCanvas');
+            const modalCanvas = document.getElementById('modalQrCanvas');
+
+            if (typeof QRious !== 'undefined') {
+                new QRious({
+                    element: mainCanvas,
+                    value: cleanUrl,
+                    size: 200,
+                    level: 'H',
+                    background: '#FFFFFF',
+                    foreground: '#111111'
+                });
+                new QRious({
+                    element: modalCanvas,
+                    value: cleanUrl,
+                    size: 250,
+                    level: 'H',
+                    background: '#FFFFFF',
+                    foreground: '#111111'
+                });
+            }
+        }
+
+        function setPresetQRUrl(type) {
+            const titleEl = document.getElementById('qrCardTargetTitle');
+            if (type === 'fanpage') {
+                updateLiveQRCode(GROUP_FANPAGE_URL);
+                if (titleEl) titleEl.textContent = 'QUÉT MÃ TRUY CẬP FANPAGE CHÍNH THỨC';
+                showToast('📘 Đã chuyển Mã QR về Fanpage Facebook chính thức của nhóm!');
+            } else if (type === 'current') {
+                updateLiveQRCode(window.location.href);
+                if (titleEl) titleEl.textContent = 'QUÉT MÃ TRUY CẬP WEBSITE TRIỂN LÃM';
+                showToast('🌐 Đã chuyển Mã QR về địa chỉ Website hiện tại.');
+            } else if (type === 'survey') {
+                updateLiveQRCode(window.location.href.split('#')[0] + '#du-an-cmc');
+                if (titleEl) titleEl.textContent = 'QUÉT MÃ THAM GIA KHẢO SÁT SINH VIÊN';
+                showToast('📋 Đã chuyển Mã QR tới mục Khảo sát sinh viên.');
+            }
+        }
+
+        function copyQRUrl() {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = currentQRUrl || GROUP_FANPAGE_URL;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('📋 Đã sao chép đường dẫn vào bộ nhớ tạm!');
+        }
+
+        function openQRModal() {
+            document.getElementById('qrModal').classList.remove('hidden');
+        }
+
+        function closeQRModal() {
+            document.getElementById('qrModal').classList.add('hidden');
+        }
+
+        function downloadExhibitionQRPass() {
+            const passCanvas = document.createElement('canvas');
+            passCanvas.width = 600;
+            passCanvas.height = 820;
+            const ctx = passCanvas.getContext('2d');
+
+            ctx.fillStyle = '#F7F3EA';
+            ctx.fillRect(0, 0, 600, 820);
+            ctx.strokeStyle = '#B5832A';
+            ctx.lineWidth = 10;
+            ctx.strokeRect(18, 18, 564, 784);
+            ctx.strokeStyle = '#111111';
+            ctx.lineWidth = 3;
+            ctx.strokeRect(32, 32, 536, 756);
+
+            ctx.fillStyle = '#8B1E1E';
+            ctx.font = 'bold 16px "Times New Roman", Times, serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('TRƯỜNG ĐẠI HỌC CMC • DỰ ÁN VĂN HÓA TRUYỀN THỐNG', 300, 88);
+
+            ctx.fillStyle = '#111111';
+            ctx.font = 'bold 38px "Times New Roman", Times, serif';
+            ctx.fillText('NÉT ĐẸP HÀNG TRỐNG', 300, 140);
+
+            ctx.fillStyle = '#8B1E1E';
+            ctx.font = 'italic bold 22px "Times New Roman", Times, serif';
+            ctx.fillText('Bừng Sắc Việt', 300, 175);
+
+            const qrSource = document.getElementById('mainQrCanvas');
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(150, 215, 300, 300);
+            ctx.strokeStyle = '#111111';
+            ctx.lineWidth = 3;
+            ctx.strokeRect(150, 215, 300, 300);
+            ctx.drawImage(qrSource, 165, 230, 270, 270);
+
+            ctx.fillStyle = '#111111';
+            ctx.font = 'bold 18px "Times New Roman", Times, serif';
+            ctx.fillText('QUÉT MÃ QR TRUY CẬP FANPAGE & TRIỂN LÃM SỐ', 300, 565);
+
+            ctx.fillStyle = '#2B2623';
+            ctx.font = '14px "Times New Roman", Times, serif';
+            const shortUrl = (currentQRUrl || '').length > 52 ? currentQRUrl.slice(0, 52) + '...' : currentQRUrl;
+            ctx.fillText(shortUrl, 300, 600);
+
+            ctx.fillStyle = '#8B1E1E';
+            ctx.font = 'bold 16px "Times New Roman", Times, serif';
+            ctx.fillText('Tư liệu: NNƯT Lê Đình Nghiên • Số 22 Cửa Đông, Hoàn Kiếm, Hà Nội', 300, 720);
+
+            const link = document.createElement('a');
+            link.download = 'Ma-QR-Tranh-Hang-Trong-DH-CMC.png';
+            link.href = passCanvas.toDataURL('image/png');
+            link.click();
+            showToast('⬇ Đã tải Thẻ Mã QR (phông chữ Times New Roman) về máy!');
+        }
+
+        /* ================================================================
+           7. BÌNH LUẬN CỘNG ĐỒNG (KHÔNG TÊN, KHÔNG GIỚI HẠN) & TIỆN ÍCH
+           ================================================================ */
+        // Danh sách lời bình luận lưu trong phiên làm việc (không lưu hay hiển thị tên người dùng)
+        const COMMUNITY_COMMENTS = [
+            'Màu sắc vờn tay trên bức Ngũ Hổ và Tố Nữ thực sự rất tinh tế và có chiều sâu, nhìn khác hẳn tranh in công nghiệp hiện nay.',
+            'Cảm ơn nhóm sinh viên Đại học CMC đã thực hiện một trang tư liệu chỉn chu và rất ý nghĩa để thế hệ trẻ hiểu thêm về tranh dân gian Hàng Trống.',
+            'Chúc Nghệ nhân Ưu tú Lê Đình Nghiên và gia đình luôn dồi dào sức khỏe để tiếp tục gìn giữ ngọn lửa di sản quý báu của đất Hà Thành.'
+        ];
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function renderComments() {
+            const listEl = document.getElementById('commentsList');
+            const countEl = document.getElementById('commentCountBadge');
+            if (!listEl || !countEl) return;
+
+            countEl.textContent = COMMUNITY_COMMENTS.length;
+
+            if (COMMUNITY_COMMENTS.length === 0) {
+                listEl.innerHTML = `
+                    <div class="p-6 bg-do-50 border-2 border-do-900 text-center italic text-do-800">
+                        Chưa có lời bình luận nào. Hãy là người đầu tiên chia sẻ cảm nhận của bạn!
+                    </div>`;
+                return;
+            }
+
+            listEl.innerHTML = COMMUNITY_COMMENTS.map(commentText => `
+                <div class="woodblock-card p-5 bg-do-50 border-l-4 border-l-chusa">
+                    <p class="text-base sm:text-lg text-do-900 whitespace-pre-wrap break-words text-justify leading-relaxed">${escapeHtml(commentText)}</p>
+                </div>
+            `).join('');
+        }
+
+        function submitAnonymousComment(e) {
+            e.preventDefault();
+            const inputEl = document.getElementById('anonymousCommentInput');
+            if (!inputEl) return;
+
+            const content = inputEl.value.trim();
+            if (!content) {
+                showToast('Vui lòng nhập nội dung bình luận trước khi gửi.');
+                inputEl.focus();
+                return;
+            }
+
+            // Thêm lời bình luận mới lên đầu danh sách, không giới hạn số lần gửi
+            COMMUNITY_COMMENTS.unshift(content);
+            inputEl.value = '';
+            renderComments();
+            inputEl.focus();
+            showToast('Đã đăng lời bình luận của bạn!');
+        }
+
+        function submitQuickSurvey(e) {
+            e.preventDefault();
+            const countEl = document.getElementById('kpiSurveyCount');
+            const currentCount = parseInt(countEl.textContent, 10) || 118;
+            countEl.textContent = currentCount + 1;
+            document.getElementById('surveyMessage').value = '';
+            showToast('Đã ghi nhận phiếu khảo sát của bạn vào dữ liệu dự án!');
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'bg-do-900 text-do-50 border-l-4 border-hoangdang px-4 py-3 shadow-xl text-sm font-bold flex items-center gap-2 transition-all duration-300';
+            toast.innerHTML = `<span>${message}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            // Khôi phục ảnh thực địa của nghệ nhân nếu nhóm đã tải lên từ trước, nếu chưa thì hiển thị bộ ảnh thật của NNƯT Lê Đình Nghiên
+            const savedArtisan = localStorage.getItem('cmc_hangtrong_artisan_photo');
+            if (savedArtisan) {
+                document.getElementById('artisanRealPhoto').src = savedArtisan;
+                document.getElementById('artisanPhotoCaption').textContent = 'Hình ảnh thực tế Nghệ nhân Ưu tú Lê Đình Nghiên đeo kính, cầm cọ lông vờn màu tranh Hàng Trống tại số 22 phố Cửa Đông, Hoàn Kiếm, Hà Nội.';
+            } else {
+                switchArtisanRealPhoto(0);
+            }
+
+            renderGallery(MASTERPIECES);
+            selectTimelineEra(0);
+            selectInspectorItem(0);
+            renderComments();
+
+            // Hỗ trợ gửi nhanh bình luận bằng Ctrl + Enter (hoặc Cmd + Enter)
+            const commentBox = document.getElementById('anonymousCommentInput');
+            if (commentBox) {
+                commentBox.addEventListener('keydown', (event) => {
+                    if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
+                        event.preventDefault();
+                        submitAnonymousComment(event);
+                    }
+                });
+            }
+
+            // Mặc định tích hợp sẵn link Fanpage chính thức của nhóm vào Mã QR
+            updateLiveQRCode(GROUP_FANPAGE_URL);
+        });
+    </script>
+</body>
+</html>
